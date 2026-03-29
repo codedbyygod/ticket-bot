@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #148</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #148</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Kojin</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 865338539746000916</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>28.03.2026, 18:42</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Spieler melden  <br><br>- <strong>Gemeldeter Spieler</strong>: Trust_Atze  <br>- <strong>Vorwurf</strong>: Falscher Trade (2 Netherite gegen 4 Mending-Bücher, aber nur 1 Mending-Buch und 3 andere Bücher erhalten)  <br>- <strong>Beweise</strong>: Screenshots angehängt  <br>- <strong>Zeitpunkt</strong>: Etwa 19:20 - 19:40  <br>- <strong>Server</strong>: Citybuild  <br><br>Der Nutzer hat keinen Clip-Programm zur Verfügung, um den Trade zu dokumentieren, bittet jedoch um Unterstützung.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.03.2026, 18:42</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.03.2026, 18:42</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #148 - Spieler melden 🚨<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@865338539746000916&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/865338539746000916/63336121054e19474fe6db2aa9b92860.webp?size=64" alt="__kojin" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">__kojin</span>
+            
+            <span class="timestamp">28.03.2026, 18:49</span>
+          </div>
+          <div class="text">ich wurde von dem spieler Trust_Atze abgezogen bei einem trade. es ging um 2 netherite gegen 4 mending bücher. ich habe jedoch nur 1 mending buch und 3 andere bücher bekommen. <br><br>ich habe leider kein clip programm. ist es trotzdessen möglich etwas zu unternehmen? <br><br>lg</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.03.2026, 18:49</span>
+          </div>
+          <div class="text">Vielen Dank für deine Nachricht. Ich habe die folgenden Informationen zur Meldung gesammelt:<br><br>- <strong>Betroffener Spieler</strong>: Trust_Atze<br>- <strong>Was ist passiert</strong>: Falscher Trade (2 Netherite gegen 4 Mending-Bücher, aber nur 1 Mending-Buch und 3 andere Bücher erhalten)<br>- <strong>Zeitpunkt</strong>: Leider nicht angegeben<br>- <strong>Beweise</strong>: Kein Screenshot oder Video vorhanden<br>- <strong>Server</strong>: Citybuild<br><br>Es ist verständlich, dass du in dieser Situation Hilfe benötigst, auch ohne Beweise. <br><br>Bitte teile mir noch den ungefähren Zeitpunkt des Trades mit. Danach kann ich die Meldung an das Team weiterleiten.<br><br>Denke daran, auf den Button <strong>An Support senden</strong> zu klicken, wenn alle Informationen vorliegen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/865338539746000916/63336121054e19474fe6db2aa9b92860.webp?size=64" alt="__kojin" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">__kojin</span>
+            
+            <span class="timestamp">28.03.2026, 18:51</span>
+          </div>
+          
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1487522343806046389/1487524582700224552/1BD7C01A-769A-4012-ACED-230627C519BC.png?ex=69ca1d79&is=69c8cbf9&hm=0f7a629e6885100c51ad1161f13ecbb06874a8c12d7a59998a2372fc5645666b&" target="_blank" class="attachment">1BD7C01A-769A-4012-ACED-230627C519BC.png</a><a href="https://cdn.discordapp.com/attachments/1487522343806046389/1487524582989758484/A03BA44B-B3C2-4AE0-AEDA-950EFED874F7.png?ex=69ca1d79&is=69c8cbf9&hm=5af6cd1db6da950684678431e8bfbf4b11d6c21904a5187429886dad2cd30fe5&" target="_blank" class="attachment">A03BA44B-B3C2-4AE0-AEDA-950EFED874F7.png</a><a href="https://cdn.discordapp.com/attachments/1487522343806046389/1487524583295811817/BCBC0173-D54C-4163-A42E-773AEE7F4E4B.png?ex=69ca1d79&is=69c8cbf9&hm=808309c1556578561a4f03556d31b6cabf5c0eca2612cd4048e65c19b6cf596b&" target="_blank" class="attachment">BCBC0173-D54C-4163-A42E-773AEE7F4E4B.png</a><a href="https://cdn.discordapp.com/attachments/1487522343806046389/1487524583698333899/ECF19C2C-5BB4-4A4F-9CC9-6A7A1CC429AD.png?ex=69ca1d79&is=69c8cbf9&hm=976dc214dfebf9c06ae165fc68e808c97b1d4604e409c2005c3afe0f585a8fee&" target="_blank" class="attachment">ECF19C2C-5BB4-4A4F-9CC9-6A7A1CC429AD.png</a><a href="https://cdn.discordapp.com/attachments/1487522343806046389/1487524584021557361/4F039AC2-4B5C-45C0-87AC-495E19B01851.png?ex=69ca1d79&is=69c8cbf9&hm=60823fc0795082dadd8aa68ded90084dc983591c53ef1a48d22730a38652adb6&" target="_blank" class="attachment">4F039AC2-4B5C-45C0-87AC-495E19B01851.png</a><a href="https://cdn.discordapp.com/attachments/1487522343806046389/1487524584314900500/CF6E02DE-D150-4FF9-85BD-BDB315346851.png?ex=69ca1d79&is=69c8cbf9&hm=749a07e7394aba8a1df221e1cefff6f58832cf0a454dc291c9f1d20584ae7dde&" target="_blank" class="attachment">CF6E02DE-D150-4FF9-85BD-BDB315346851.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.03.2026, 18:51</span>
+          </div>
+          <div class="text">Danke für die Zusendung der Anhänge. Ich nehme an, dass diese Screenshots Beweise für den Trade und das Problem darstellen.<br><br>Hier ist eine kurze Zusammenfassung der Meldung:<br><br>- <strong>Betroffener Spieler</strong>: Trust_Atze<br>- <strong>Was ist passiert</strong>: Falscher Trade (2 Netherite gegen 4 Mending-Bücher, aber nur 1 Mending-Buch und 3 andere Bücher erhalten)<br>- <strong>Zeitpunkt</strong>: Noch nicht angegeben<br>- <strong>Beweise</strong>: Screenshots angehängt<br>- <strong>Server</strong>: Citybuild<br><br>Bitte teile mir noch den ungefähren Zeitpunkt des Trades mit. Danach kannst du auf den Button <strong>An Support senden</strong> klicken, um die Meldung an das Team weiterzuleiten. <br><br>Vielen Dank für deine Geduld!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/865338539746000916/63336121054e19474fe6db2aa9b92860.webp?size=64" alt="__kojin" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">__kojin</span>
+            
+            <span class="timestamp">28.03.2026, 18:52</span>
+          </div>
+          <div class="text">es ist etwa 19:20 - 19:40 passiert</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.03.2026, 18:52</span>
+          </div>
+          <div class="text">Vielen Dank für die zusätzliche Information. Hier ist die vollständige Zusammenfassung deiner Meldung:<br><br>- <strong>Betroffener Spieler</strong>: Trust_Atze<br>- <strong>Was ist passiert</strong>: Falscher Trade (2 Netherite gegen 4 Mending-Bücher, aber nur 1 Mending-Buch und 3 andere Bücher erhalten)<br>- <strong>Zeitpunkt</strong>: Etwa 19:20 - 19:40<br>- <strong>Beweise</strong>: Screenshots angehängt<br>- <strong>Server</strong>: Citybuild<br><br>Bitte klicke jetzt auf den Button <strong>An Support senden</strong>, um die Meldung an das Team weiterzuleiten. <br><br>Vielen Dank für deine Mithilfe!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.03.2026, 18:52</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.03.2026, 18:52</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Spieler melden  <br><br>- <strong>Gemeldeter Spieler</strong>: Trust_Atze  <br>- <strong>Vorwurf</strong>: Falscher Trade (2 Netherite gegen 4 Mending-Bücher, aber nur 1 Mending-Buch und 3 andere Bücher erhalten)  <br>- <strong>Beweise</strong>: Screenshots angehängt  <br>- <strong>Zeitpunkt</strong>: Etwa 19:20 - 19:40  <br>- <strong>Server</strong>: Citybuild  <br><br>Der Nutzer hat keinen Clip-Programm zur Verfügung, um den Trade zu dokumentieren, bittet jedoch um Unterstützung.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">29.03.2026, 01:14</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">29.03.2026, 01:15</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@697366329073860669&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">29.03.2026, 10:06</span>
+          </div>
+          <div class="text">Hallo &lt;@865338539746000916&gt; <br><br>Ich schaue mir das Problem später einmal an. <br><br>Liebe Grüße <br>Angi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/865338539746000916/63336121054e19474fe6db2aa9b92860.webp?size=64" alt="__kojin" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">__kojin</span>
+            
+            <span class="timestamp">29.03.2026, 10:09</span>
+          </div>
+          <div class="text">alr danke</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">29.03.2026, 10:14</span>
+          </div>
+          <div class="text">Ich kann dir leider keine Bücher zurückerstatten, aber ich werde den Spieler verwarnen und ein Auge drauf haben. &lt;@865338539746000916&gt;</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">29.03.2026, 10:14</span>
+          </div>
+          <div class="text">Du kannst dir neue Bücher kaufen im Shop von Pfandflxsche. Wenn du diese dringend brauchst.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/865338539746000916/63336121054e19474fe6db2aa9b92860.webp?size=64" alt="__kojin" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">__kojin</span>
+            
+            <span class="timestamp">29.03.2026, 10:18</span>
+          </div>
+          <div class="text">kann der trade vielleicht erstattet werden? er bekommt seine 4 bücher wieder und ich meine netheritebarren von ihm? kann man während der spieler offline ist in sein inv ?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">29.03.2026, 10:18</span>
+          </div>
+          <div class="text">Nein leider geht das nicht</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/865338539746000916/63336121054e19474fe6db2aa9b92860.webp?size=64" alt="__kojin" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">__kojin</span>
+            
+            <span class="timestamp">29.03.2026, 10:23</span>
+          </div>
+          <div class="text">es gibt plugins die das können ich glaube invsee++ kann sowas. aber danke dennoch danke für den aufwand mein ticket zu bearbeiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">29.03.2026, 10:42</span>
+          </div>
+          <div class="text">Es ist kein Aufwand, wir versuchen jedem bestmöglich zu helfen. Leider können wir den Trade nicht rückgängig machen weil jeder selbst für seinen Trade verantwortlich ist. <br><br>Aktuell kann nur Ben in Inventare schauen aber bitte verstehe, dass er viel anderes zutun hat.</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 29.03.2026, 13:49</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

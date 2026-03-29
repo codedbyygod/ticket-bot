@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #57</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #57</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Emily (˶˃ ᵕ ˂˶)</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1430810410163896342</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>12.03.2026, 16:27</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Bewerbung  <br>Kategorie: Helfer Bewerbung  <br><br>- <strong>Name</strong>: Miiyu (Emily)  <br>- <strong>Alter</strong>: 16 Jahre  <br>- <strong>Motivation</strong>: Spielern helfen und eine positive Atmosphäre im Team schaffen.  <br>- <strong>Erfahrungen</strong>: Mehrere Jahre im Support auf verschiedenen Servern (alle geschlossen aus Gründen der Owner).  <br>- <strong>Zeitinvestition</strong>: Relativ viel Zeit wöchentlich, jedoch nicht rund um die Uhr aufgrund von Schule und persönlichen Umständen.  <br>- <strong>Umgang mit Konflikten</strong>: Ruhig bleiben, ein Support-Gespräch führen und gegebenenfalls Maßnahmen wie Chat-Mute oder Timeout einleiten.  <br><br>Emily zeigt großes Engagement und den Wunsch, das Spielerlebnis zu verbessern. Sie bittet um eine positive Rückmeldung.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.03.2026, 16:27</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.03.2026, 16:27</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #57 - Helfer Bewerbung 🤝<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1430810410163896342&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.03.2026, 16:31</span>
+          </div>
+          <div class="text">Hallo Emily,<br><br>vielen Dank für deine Bewerbung und dein Interesse, unser Team als <strong>Helfer</strong> zu unterstützen. Um deine Bewerbung weiter bearbeiten zu können, benötige ich noch einige Informationen:<br><br>1. <strong>Warum möchtest du Helfer werden?</strong><br>2. <strong>Welche Erfahrungen hast du im Support-Bereich oder in ähnlichen Rollen?</strong><br>3. <strong>Wie viel Zeit kannst du wöchentlich investieren?</strong><br>4. <strong>Wie würdest du mit Konflikten unter Spielern umgehen?</strong><br><br>Bitte beantworte diese Fragen, damit ich deine Bewerbung an das Team weiterleiten kann.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">12.03.2026, 16:37</span>
+          </div>
+          <div class="text">Heyha!<br><br>Mein Name ist Miiyu (Emily), ich bin 16 Jahre alt und würde diesen Server gerne unterstützen als Supporterin.<br><br>Ich spiele bereits eine weile auf Beeblocks und finde den Server sehr sehr nice.<br><br>Als Supporterin möchte ich den Spielern helfen und jede Art von Hilfe bieten.<br>Ich liebe es Menschen glücklich zu sehen und spaß zu haben.<br>Außerdem würde ich gerne auch innerhalb des Teams ein wenig Stimmung rein bringen und versuchen alle glücklich zu halten.<br><br>Meine Erfahrungen im Support weiten sich bereits auf mehrere Jahre aus, denn ich war in sehr vielen Server Teams und habe dort immer mein bestes gegeben.<br>Diese sind mittlerweile aber alle geschlossen wurden aufgrund von Privaten Problemen der Owner.<br><br>Wöchentlich würde ich relativ viel Zeit investieren um allen das Best mögliche Spielerlebnis bieten zu können.<br>Ich kann aber ofc nicht 24/7 aufgrund von Schule und mentalen Problemen. (nimmt das nicht als Grund mich abzulehnen xD)<br><br>Falls Spieler in einen Konflikt geraten sollten, werde ich stehts ruhig bleiben und versuchen mit beiden in einem Support Gespräch auf einen Nenner zu kommen.<br>Sollte dies nicht klappen gebe ich beiden erstmal ein Chat mute, sollte diese Diskussion dann noch auf dem Discord Server fortgeführt werden, muss ich beiden einen Timeout reindrücken oder mich an ein Teammitglied wenden, dass weiß wie man mit einer Situation wie dieser richtig umzugehen hat.<br>Ich versuche immerhin auch eure Wege des Handelns zu lernen.<br><br>Ich würde mich sehr sehr dolle über eine positive Rückmeldung freuen!<br>Danke fürs lesen und Zeit investieren.<br><br>LG<br>Emily (Miyuberry)</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.03.2026, 16:38</span>
+          </div>
+          <div class="text">Hallo Emily,<br><br>vielen Dank für deine ausführliche Antwort und deine Motivation, als <strong>Helfer</strong> auf unserem Server aktiv zu werden. Ich fasse deine Informationen wie folgt zusammen:<br><br>- <strong>Name</strong>: Miiyu (Emily)<br>- <strong>Alter</strong>: 16 Jahre<br>- <strong>Motivation</strong>: Spielern helfen und eine positive Atmosphäre im Team schaffen.<br>- <strong>Erfahrungen</strong>: Mehrere Jahre im Support auf verschiedenen Servern (alle geschlossen aus Gründen der Owner).<br>- <strong>Zeitinvestition</strong>: Relativ viel Zeit wöchentlich, jedoch nicht rund um die Uhr aufgrund von Schule und persönlichen Umständen.<br>- <strong>Umgang mit Konflikten</strong>: Ruhig bleiben, ein Support-Gespräch führen und gegebenenfalls Maßnahmen wie Chat-Mute oder Timeout einleiten.<br><br>Ich werde deine Bewerbung nun an das Team weiterleiten. Bitte klicke auf den Button <strong>An Support senden</strong> oben bei der ersten Bot-Nachricht, um die Übergabe abzuschließen. <br><br>Vielen Dank für dein Engagement!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.03.2026, 16:38</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.03.2026, 16:38</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Bewerbung  <br>Kategorie: Helfer Bewerbung  <br><br>- <strong>Name</strong>: Miiyu (Emily)  <br>- <strong>Alter</strong>: 16 Jahre  <br>- <strong>Motivation</strong>: Spielern helfen und eine positive Atmosphäre im Team schaffen.  <br>- <strong>Erfahrungen</strong>: Mehrere Jahre im Support auf verschiedenen Servern (alle geschlossen aus Gründen der Owner).  <br>- <strong>Zeitinvestition</strong>: Relativ viel Zeit wöchentlich, jedoch nicht rund um die Uhr aufgrund von Schule und persönlichen Umständen.  <br>- <strong>Umgang mit Konflikten</strong>: Ruhig bleiben, ein Support-Gespräch führen und gegebenenfalls Maßnahmen wie Chat-Mute oder Timeout einleiten.  <br><br>Emily zeigt großes Engagement und den Wunsch, das Spielerlebnis zu verbessern. Sie bittet um eine positive Rückmeldung.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.03.2026, 16:58</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.03.2026, 16:58</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@697366329073860669&gt; hat deine Bewerbung übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">12.03.2026, 17:03</span>
+          </div>
+          <div class="text">Hey &lt;@1430810410163896342&gt; <br><br>Es freut mich zu hören, dass du Teil des Teams werden möchtest!<br><br>Auf welchen Servern warst du bereits tätig und welche Aufgaben hast du dort übernommen? <br><br>Liebe Grüße,<br>Angi <br>-# BeeBlocks.net - Team</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">12.03.2026, 17:05</span>
+          </div>
+          <div class="text">Ich war bereits auf Astrogames, Endermine und Suchtify Supporterin oder Admin.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">12.03.2026, 17:06</span>
+          </div>
+          <div class="text">habe immer oberste dienste übernommen und alle möglichen aufgaben übernommen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">12.03.2026, 17:07</span>
+          </div>
+          <div class="text">Könntest du auf die Aufgaben noch näher eingehen und erklären was du gemacht hast? :D</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">12.03.2026, 19:17</span>
+          </div>
+          <div class="text">Ich habe spieler supportet, discord und teamspeak server sowie ein forum verwaltet. Drauf geachtet das nichts schlechtes dort geschrieben oder geredet wird, das team geleitet und allgemein einfach supportet so.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">12.03.2026, 21:10</span>
+          </div>
+          <div class="text">Hey &lt;@1430810410163896342&gt; <br><br>Uns hat deine Bewerbung gefallen und wir würden dich gerne zu einem Gespräch einladen! <br><br>Könntest du uns da bitte mitteilen, wann du Zeit hast? <br><br>Liebe Grüße <br>Angi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 04:18</span>
+          </div>
+          <div class="text">Immer nach 13:50 uhr</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">13.03.2026, 11:04</span>
+          </div>
+          <div class="text">Okay ich würde Rücksprache mit dem Team halten und mich dann nochmal melden 🙋‍♀️</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 13:27</span>
+          </div>
+          <div class="text">Denkst du das wird heute noch was?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 13:27</span>
+          </div>
+          <div class="text">habe morgen zum beispiel keine Zeit</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">13.03.2026, 15:35</span>
+          </div>
+          <div class="text">Ich versuch es, würde auch abends bei dir gehen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 15:36</span>
+          </div>
+          <div class="text">nope leider nicht</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 15:36</span>
+          </div>
+          <div class="text">nur bis 18 uhr heute</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">13.03.2026, 15:36</span>
+          </div>
+          <div class="text">Wie schauts mit Sonntag aus?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 15:49</span>
+          </div>
+          <div class="text">würde klappen ig</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">13.03.2026, 15:50</span>
+          </div>
+          <div class="text">Dann würde ich das mal für SOnntag ansetzen, Spielgott ist noch arbeiten und erst abends da!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 16:07</span>
+          </div>
+          <div class="text">okk</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 16:07</span>
+          </div>
+          <div class="text">Hab noch nh frage</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 16:08</span>
+          </div>
+          <div class="text">Media ist ja dafür da shorts für den tiktok account zu machen nh?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 16:08</span>
+          </div>
+          <div class="text">wäre das als Supporterin auch möglich?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">13.03.2026, 16:09</span>
+          </div>
+          <div class="text">Als Helferin hast du andere Aufgaben, aber du kannst dennoch gerne für den Servver werben mit Shorts, VVideios, Livestreams oder ähnlichem.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 16:10</span>
+          </div>
+          <div class="text">oke aber nicht für den offiziellen account oder?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">13.03.2026, 16:11</span>
+          </div>
+          <div class="text">Nein, das macht Ben alleine soweit ich weiß</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">13.03.2026, 16:11</span>
+          </div>
+          <div class="text">Du kkannst aber Videos produzieren und sie Ben zukkommen lassen und IHn fragen, ob er diese auf dem hauptaccount hochladen möchte</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">13.03.2026, 16:12</span>
+          </div>
+          <div class="text">ahh okii</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">13.03.2026, 22:00</span>
+          </div>
+          <div class="text">Hey &lt;@1430810410163896342&gt; <br>Hättest du am Sonntag um 18:00 Uhr Zeit?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">14.03.2026, 03:03</span>
+          </div>
+          <div class="text">Geht früher?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">14.03.2026, 07:22</span>
+          </div>
+          <div class="text">Hab Sonntag leider ein Fußballspiel 17:00/17:30 könnte ich noch anbieten eventuell</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">14.03.2026, 07:32</span>
+          </div>
+          <div class="text">joa 17 uhr würde ich nehmen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">14.03.2026, 07:32</span>
+          </div>
+          <div class="text">Dann halten wir das erstmal so fest</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">14.03.2026, 17:00</span>
+          </div>
+          <div class="text">&lt;@697366329073860669&gt; hätte eventuell um 18:30 uhr noch zeit</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">14.03.2026, 17:48</span>
+          </div>
+          <div class="text">Hab leider heute keine Zeit bin mit Freunden unterwegs. Wir halten morgen fest!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">15.03.2026, 15:50</span>
+          </div>
+          <div class="text">&lt;@1430810410163896342&gt; KKKKomm gleich bitte in den Support Warteraum, ich werde dich dann movven :D</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">15.03.2026, 19:34</span>
+          </div>
+          <div class="text">Ich melde mich Morgen zurück, wenn ich mit dem Team Rücksprache gehalten habe</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">15.03.2026, 20:04</span>
+          </div>
+          <div class="text">Okiii</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">16.03.2026, 08:21</span>
+          </div>
+          <div class="text">Guten Morgen &lt;@1430810410163896342&gt; ,<br>Ab wann erreicht man dich heute?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">16.03.2026, 09:57</span>
+          </div>
+          <div class="text">Ab 15 uhr</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">16.03.2026, 11:54</span>
+          </div>
+          <div class="text">okay, dann würde ich gerne nochmal mit dir reden :D</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/58ab648eb3ec36953323c6e5c502e6bd.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">16.03.2026, 14:07</span>
+          </div>
+          <div class="text">hätte jetzt zeit</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">16.03.2026, 14:09</span>
+          </div>
+          <div class="text">omm in den Warteraum, ich movve dich</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">16.03.2026, 15:22</span>
+          </div>
+          <div class="text">&lt;@1430810410163896342&gt; <br><br>Wir haben uns dazu entschlossen deine Bewerbung <strong>anzunehmen</strong><br>Bitte joine, sofern du Zeit hast, im TeamTalk damit ich dir weiteres erklären kann</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 16.03.2026, 18:23</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

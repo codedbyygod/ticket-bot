@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #110</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #110</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Vorbauserver</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 613323936406700062</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>21.03.2026, 17:01</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Emily (˶˃ ᵕ ˂˶)</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1430810410163896342</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br><strong>Was funktioniert nicht:</strong> Der <strong>Text</strong> bei der <strong>/empfehlung</strong> scheint nicht korrekt zu sein. Der Nutzer hat eine <strong>niedrige Spielzeit</strong> und vermutet, dass dies die Ursache für den Fehler sein könnte.  <br><br><strong>Minecraft-Version:</strong> Wurde nicht angegeben.  <br><br><strong>Mods/Ressourcenpakete:</strong> Wurden nicht erwähnt.  <br><br><strong>Zusätzliche Informationen:</strong> Der Nutzer ist noch nicht viel online gewesen, was auf eine <strong>geringe Spielzeit</strong> hinweist.  <br><br>Bitte um Klärung der genauen Probleme und weitere Details, um die Meldung an das Team weiterzuleiten.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 17:01</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 17:01</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #110 - Fehler melden 🐛<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@613323936406700062&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/613323936406700062/532400b1bcde3ef378bf90a9bb228890.webp?size=64" alt="vorbauserver" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">vorbauserver</span>
+            
+            <span class="timestamp">21.03.2026, 17:02</span>
+          </div>
+          <div class="text">Hi, glaube der text hier bei /empfehlung stimmt nicht ist mir gerade aufgefallen... bin noch nicht viel online gewesen also kann meine spielzeit nicht zu hoch sein, eher zu niedrig haha</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1484960228318642356/1484960438012612778/image.png?ex=69c020ad&is=69becf2d&hm=9b76d2f945dff0c66b198b346e3254d995e23fffeb1261daed3fef9a8cf67156&" target="_blank" class="attachment">image.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 17:02</span>
+          </div>
+          <div class="text">Hallo! Vielen Dank für deine Meldung. Um das Problem besser zu verstehen, benötige ich einige zusätzliche Informationen:<br><br>1. Was genau funktioniert nicht? Gibt es eine spezifische Fehlermeldung oder ist der Text einfach nicht korrekt?<br>2. Welche Minecraft-Version verwendest du?<br>3. Gibt es Mods oder Ressourcenpakete, die aktiv sind?<br><br>Sobald ich diese Informationen habe, kann ich die Meldung an das Team weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 17:02</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 17:03</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br><strong>Was funktioniert nicht:</strong> Der <strong>Text</strong> bei der <strong>/empfehlung</strong> scheint nicht korrekt zu sein. Der Nutzer hat eine <strong>niedrige Spielzeit</strong> und vermutet, dass dies die Ursache für den Fehler sein könnte.  <br><br><strong>Minecraft-Version:</strong> Wurde nicht angegeben.  <br><br><strong>Mods/Ressourcenpakete:</strong> Wurden nicht erwähnt.  <br><br><strong>Zusätzliche Informationen:</strong> Der Nutzer ist noch nicht viel online gewesen, was auf eine <strong>geringe Spielzeit</strong> hinweist.  <br><br>Bitte um Klärung der genauen Probleme und weitere Details, um die Meldung an das Team weiterzuleiten.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 17:06</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 17:06</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@1430810410163896342&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/cdd80c7fff2a4c6a21fdf2af11b72159.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">21.03.2026, 17:07</span>
+          </div>
+          <div class="text">heyhaa!<br>Wie viel spielzeit hast du denn derzeit?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/613323936406700062/532400b1bcde3ef378bf90a9bb228890.webp?size=64" alt="vorbauserver" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">vorbauserver</span>
+            
+            <span class="timestamp">21.03.2026, 17:08</span>
+          </div>
+          <div class="text">2std</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/cdd80c7fff2a4c6a21fdf2af11b72159.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">21.03.2026, 17:09</span>
+          </div>
+          <div class="text">Okay. Ich denke das dieses Feature ab 1 stunde deaktiviert wird und du somit leider eine zu hohe spielzeit hast :/</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/613323936406700062/532400b1bcde3ef378bf90a9bb228890.webp?size=64" alt="vorbauserver" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">vorbauserver</span>
+            
+            <span class="timestamp">21.03.2026, 17:10</span>
+          </div>
+          <div class="text">Ach also ist das sogar wirklich so gewollt? Krass okay dann passt ja alles</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/613323936406700062/532400b1bcde3ef378bf90a9bb228890.webp?size=64" alt="vorbauserver" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">vorbauserver</span>
+            
+            <span class="timestamp">21.03.2026, 17:10</span>
+          </div>
+          <div class="text">Ich fand es nur irritiernd weil eine Empfehlung sollte man doch unabhängig von der SPielzeit machen können oder nicht?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/cdd80c7fff2a4c6a21fdf2af11b72159.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">21.03.2026, 17:10</span>
+          </div>
+          <div class="text">ig ja xD habe mich noch nicht mit diesem Feature auseinander gesetzt aber es scheint die logischste erklärung zu sein.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/cdd80c7fff2a4c6a21fdf2af11b72159.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">21.03.2026, 17:11</span>
+          </div>
+          <div class="text">Nope. Du sollst am Anfang die möglichkeit bekommen dieses Feature zu nutzen und damit Belohnungen abzustauben, aber nach einer gewissen Zeit sollst du das nicht mehr können weil es ein Infinite money glitch wäre</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/cdd80c7fff2a4c6a21fdf2af11b72159.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">21.03.2026, 17:12</span>
+          </div>
+          <div class="text">so wenn du immer neue Freunde auf den Server holst und so yk?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/613323936406700062/532400b1bcde3ef378bf90a9bb228890.webp?size=64" alt="vorbauserver" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">vorbauserver</span>
+            
+            <span class="timestamp">21.03.2026, 17:12</span>
+          </div>
+          <div class="text">Okay danke</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/cdd80c7fff2a4c6a21fdf2af11b72159.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">21.03.2026, 17:13</span>
+          </div>
+          <div class="text">Hast du denn sonst noch irgendwelche anliegen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 17:13</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/613323936406700062/532400b1bcde3ef378bf90a9bb228890.webp?size=64" alt="vorbauserver" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">vorbauserver</span>
+            
+            <span class="timestamp">21.03.2026, 17:13</span>
+          </div>
+          <div class="text">Nä alles gut soweit</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/613323936406700062/532400b1bcde3ef378bf90a9bb228890.webp?size=64" alt="vorbauserver" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">vorbauserver</span>
+            
+            <span class="timestamp">21.03.2026, 17:13</span>
+          </div>
+          <div class="text">ahh</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/613323936406700062/532400b1bcde3ef378bf90a9bb228890.webp?size=64" alt="vorbauserver" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">vorbauserver</span>
+            
+            <span class="timestamp">21.03.2026, 17:13</span>
+          </div>
+          <div class="text">sucht ihr noch devs?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/cdd80c7fff2a4c6a21fdf2af11b72159.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">21.03.2026, 17:14</span>
+          </div>
+          <div class="text">Wir haben derzeit keine Bewerbungsphase offen aber diese Frage kann dir &lt;@697366329073860669&gt; besser beantworten, weil sie da mehr im Thema drin ist.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e084fd88823b67655733dd4a9b74ff05.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 17:17</span>
+          </div>
+          <div class="text">Nein wir suchen derzeit keine devs.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/613323936406700062/532400b1bcde3ef378bf90a9bb228890.webp?size=64" alt="vorbauserver" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">vorbauserver</span>
+            
+            <span class="timestamp">21.03.2026, 17:18</span>
+          </div>
+          <div class="text">Okay dann war das alles</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1430810410163896342/cdd80c7fff2a4c6a21fdf2af11b72159.webp?size=64" alt="miiyuberry" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">miiyuberry</span>
+            
+            <span class="timestamp">21.03.2026, 17:35</span>
+          </div>
+          <div class="text">Dann wünschen wir dir viel Spaß auf beeblocks und einen weiteren schönen Tag!</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 21.03.2026, 17:36</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

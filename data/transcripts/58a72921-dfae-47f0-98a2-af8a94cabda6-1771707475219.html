@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #30</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #30</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Mado</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 859703383191453716</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>21.02.2026, 20:50</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>bxn</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 536220784385851392</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Problembeschreibung</strong>  <br>Anfrage zur Partnerschaft mit Mado Hosting, einem neuen Hosting-Anbieter aus Deutschland.  <br><br><strong>Wichtige Details</strong>  <br>- <strong>Anbieter</strong>: Mado Hosting  <br>- <strong>Partnerschaftsangebot</strong>:  <br>  - <strong>30 % Rabatt</strong> für drei Monate, danach <strong>25 % lebenslanger Rabatt</strong>  <br>  - <strong>Flexible Serverpläne</strong> exklusiv für Partner  <br>  - Anfrage nach einem <strong>Sponsor-Kanal</strong> für Werbung  <br>- <strong>Technische Details</strong>: <strong>Unendliche Threads</strong> (fair use) mit <strong>5.7GHz</strong> (AMD, DDR5 RAM)  <br>- <strong>Website</strong>: [mado-hosting.com](https://www.mado-hosting.com)  <br><br><strong>Beweise</strong>  <br>- Keine vorhanden.  <br><br><strong>Nächster Schritt</strong>  <br>Bitte auf <strong>An Support senden</strong> klicken, um die Anfrage abzuschließen.  <br>Falls Buttons nicht sichtbar: Hinweis „Buttons nicht sichtbar&quot;.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 20:50</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 20:50</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #30 - Allgemeiner Support ❓<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@859703383191453716&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/859703383191453716/9957560d3b419944e56e733fa9bc5ece.webp?size=64" alt="ma_do" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ma_do</span>
+            
+            <span class="timestamp">21.02.2026, 20:51</span>
+          </div>
+          <div class="text">Hallo, ich bin Marlon, Mitbegründer von Mado Hosting!<br><br>Wir sind ein neues Hosting-Unternehmen aus Deutschland, dass im Dezember 2025 gegründet wurde, und suchen derzeit nach Partnern, die wir mit einem unserer Server überzeugen können!<br>Was wir für eine Partnerschaft bieten:<br>- 30 % für drei Monate und 25 % Rabatt <strong>lebenslang </strong>danach<br>- Flexible Serverpläne exklusiv für Partner, falls sie doch mehr Ressourcen brauchen<br>Im Gegenzug benötigen wir lediglich einen Sponsor-Kanal mit unserer Werbung.<br><br>Darf ich fragen, welchen Hosting-Anbieter Sie derzeit nutzen und ob Sie Interesse an einer Partnerschaft haben? 🙂<br>Hier ist unsere Website - https://www.mado-hosting.com<br><br>Wir sind fest davon überzeugt, dass wir derzeit eine hervorragende Leistung, Sicherheit und Support für unseren Preis von nur 2 € pro GB Ram monatlich bieten – mit dem Rabatt sogar nur 1,2 €!<br><br>Mit freundlichen Grüßen<br>Marlon D.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 20:51</span>
+          </div>
+          <div class="text">Hallo Marlon,<br><br>vielen Dank für deine Nachricht und das Angebot zur Partnerschaft. Ich bin jedoch kein Entscheidungsträger und kann daher keine Vereinbarungen oder Partnerschaften treffen.<br><br>Ich kann dein Anliegen gerne an das Team weiterleiten. Dazu benötige ich bitte noch folgende Informationen:<br><br>1. Ist dies eine allgemeine Anfrage für eine Partnerschaft oder gibt es spezifische Details, die das Team wissen sollte?<br>2. Möchtest du, dass ich den Link zu eurer Website ebenfalls weitergebe?<br><br>Sobald ich diese Informationen habe, kann ich deine Anfrage an das Team weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/859703383191453716/9957560d3b419944e56e733fa9bc5ece.webp?size=64" alt="ma_do" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ma_do</span>
+            
+            <span class="timestamp">21.02.2026, 20:53</span>
+          </div>
+          <div class="text">1. Wir bieten unendlich threads (fair use) für jeden Server mit 5.7GHz (Letzte Generation AMD mit DDR5 RAM)<br>2. ja</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 20:53</span>
+          </div>
+          <div class="text">Vielen Dank für die zusätzlichen Informationen, Marlon.<br><br>Hier ist eine kurze Zusammenfassung deiner Anfrage:<br><br>- <strong>Anbieter</strong>: Mado Hosting<br>- <strong>Partnerschaftsangebot</strong>: <br>  - 30 % Rabatt für drei Monate, danach 25 % lebenslanger Rabatt<br>  - Flexible Serverpläne exklusiv für Partner<br>  - Anfrage nach einem Sponsor-Kanal für Werbung<br>- <strong>Technische Details</strong>: Unendliche Threads (fair use) mit 5.7GHz (AMD, DDR5 RAM)<br>- <strong>Website</strong>: https://www.mado-hosting.com<br><br>Ich werde diese Informationen zusammen mit deinem Anliegen an das Team weiterleiten. Bitte klicke auf den Button <strong>An Support senden</strong> oben im Ticket, um die Übergabe abzuschließen.<br><br>Vielen Dank für dein Interesse!</div>
+          
+          
+          <div class="embed" style="border-left-color: #5865f2">
+            <div class="embed-title">Mado Hosting - Premium Minecraft Server Hosting</div>
+            <div class="embed-description">Your partner for professional Minecraft hosting. Powerful servers with DDoS protection, NVMe SSDs, and 24/7 support. Start now!</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 20:54</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 20:54</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Problembeschreibung</strong>  <br>Anfrage zur Partnerschaft mit Mado Hosting, einem neuen Hosting-Anbieter aus Deutschland.  <br><br><strong>Wichtige Details</strong>  <br>- <strong>Anbieter</strong>: Mado Hosting  <br>- <strong>Partnerschaftsangebot</strong>:  <br>  - <strong>30 % Rabatt</strong> für drei Monate, danach <strong>25 % lebenslanger Rabatt</strong>  <br>  - <strong>Flexible Serverpläne</strong> exklusiv für Partner  <br>  - Anfrage nach einem <strong>Sponsor-Kanal</strong> für Werbung  <br>- <strong>Technische Details</strong>: <strong>Unendliche Threads</strong> (fair use) mit <strong>5.7GHz</strong> (AMD, DDR5 RAM)  <br>- <strong>Website</strong>: [mado-hosting.com](https://www.mado-hosting.com)  <br><br><strong>Beweise</strong>  <br>- Keine vorhanden.  <br><br><strong>Nächster Schritt</strong>  <br>Bitte auf <strong>An Support senden</strong> klicken, um die Anfrage abzuschließen.  <br>Falls Buttons nicht sichtbar: Hinweis „Buttons nicht sichtbar&quot;.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 20:56</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 20:56</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@536220784385851392&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.02.2026, 20:57</span>
+          </div>
+          <div class="text">Hey &lt;@859703383191453716&gt;, Wir haben kein Interesse unseren Host zu wechseln! Noch viel Erfolg weiterhin 👍</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.02.2026, 20:57</span>
+          </div>
+          <div class="text">Wenn es keine sonstigen Anliegen gibt bitte das Ticket einfach schließen 😄</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 20:57</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">Schließung angefordert ⏰</div>
+            <div class="embed-description">&lt;@859703383191453716&gt;<br>&lt;@536220784385851392&gt; hat die Schließung dieses Tickets angefordert.<br><br>Das Ticket wird automatisch &lt;t:1771721846:R&gt; geschlossen,<br>es sei denn, du klickst auf <strong>&quot;Ticket behalten&quot;</strong>.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 21.02.2026, 20:57</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

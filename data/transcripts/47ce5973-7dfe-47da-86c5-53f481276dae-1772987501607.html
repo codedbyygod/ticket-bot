@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #46</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #46</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>TTV_NitsujHD</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1431492488173981789</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>08.03.2026, 15:30</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br>- <strong>Minecraft-Name</strong>: TTVNitsujHD  <br>- <strong>Freunde</strong>: LennyGoat09  <br>- <strong>Anliegen</strong>: Plot Merge für ein Bauprojekt  <br><br>Bitte klicke oben im Ticket auf den Button <strong>An Support senden</strong>, damit ich dein Anliegen an das Team weiterleiten kann. Wenn du den Button nicht findest, lass es mich wissen.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 15:30</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 15:30</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #46 - Allgemeiner Support ❓<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1431492488173981789&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 15:30</span>
+          </div>
+          <div class="text">Plot Merge von mir und Freunden für Bau Projekt</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 15:30</span>
+          </div>
+          <div class="text">Hallo! <br><br>Um dir bei deinem Anliegen bezüglich des <strong>Plot Merge</strong> für dein Bauprojekt zu helfen, benötige ich einige Informationen:<br><br>1. <strong>Minecraft-Name</strong>: Wie lautet dein Name im Spiel?<br>2. <strong>Kurze Problembeschreibung</strong>: Was genau möchtest du erreichen? Gibt es spezifische Probleme oder Fragen?<br>3. <strong>Namen der Freunde</strong>: Mit wem möchtest du das Plot Merge durchführen?<br><br>Sobald ich diese Informationen habe, kann ich dein Anliegen weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 15:31</span>
+          </div>
+          <div class="text">TTVNitsujHD<br><br>Von mir und Freunden Plot mergen<br><br>LennyGoat09</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 15:31</span>
+          </div>
+          <div class="text">Danke für die Informationen!<br><br>Zusammenfassung:<br>- <strong>Minecraft-Name</strong>: TTVNitsujHD<br>- <strong>Freunde</strong>: LennyGoat09<br>- <strong>Anliegen</strong>: Plot Merge für ein Bauprojekt <br><br>Bitte klicke oben im Ticket auf den Button <strong>An Support senden</strong>, damit ich dein Anliegen an das Team weiterleiten kann. <br><br>Wenn du den Button nicht findest, lass es mich wissen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 15:31</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 15:31</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br>- <strong>Minecraft-Name</strong>: TTVNitsujHD  <br>- <strong>Freunde</strong>: LennyGoat09  <br>- <strong>Anliegen</strong>: Plot Merge für ein Bauprojekt  <br><br>Bitte klicke oben im Ticket auf den Button <strong>An Support senden</strong>, damit ich dein Anliegen an das Team weiterleiten kann. Wenn du den Button nicht findest, lass es mich wissen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 15:35</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 15:35</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@697366329073860669&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 15:39</span>
+          </div>
+          <div class="text">Hey &lt;@1431492488173981789&gt;, <br><br>Vielen Dank für das eröffnen eines Supporttickets. <br><br>Damit ich dir weiterhelfen kann bräuchte ich noch folgende Information von dir:<br>- Wie viele Plots möchtet Ihr mergen?<br>- Sind die Plots bereits alle nebeneinander oder verteilt?<br><br>Liebe Grüße<br>Angelina<br>-# BeeBlocks.net Team</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 15:41</span>
+          </div>
+          <div class="text">Die Plots sind nebeneinander ich habe 6 die sind schon gemergt und Lenny Goat hat 4 dazu würde noch 4 Plots von Richard dazu kommen aber erstmal nur Lenny Goat und ich</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 15:42</span>
+          </div>
+          <div class="text">Vielen Dank für die Rückmeldung.<br><br>Hat Lenny seine 4 Plots auch bereits gemergt?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 15:42</span>
+          </div>
+          <div class="text">Nein da würde noch was fehlen aber macht er ebend</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 15:44</span>
+          </div>
+          <div class="text">Das mergen von seinen und deinen Plots würde <strong>20,000$</strong> kosten. <br>Möchtet Ihr es noch mergen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 15:47</span>
+          </div>
+          <div class="text">DIe beiden müssten Kombiniert werden, ist das richtig?</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1480226097881944266/1480230404865658992/image.png?ex=69aeeb7d&is=69ad99fd&hm=fbe2b29195c998aa624ee23d4c6df572399f4654b24bb5034d2b32e5929047c5&" target="_blank" class="attachment">image.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 15:49</span>
+          </div>
+          <div class="text">Ja ist richtig hab nur 14,9k aber Lenny hat genug der würde zahlen der kann aber erst nächsten Sonntag wieder zocken deswegen würd ich meine 14k geben und von ihn kommt dann noch 6k wenn ok ist</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 15:50</span>
+          </div>
+          <div class="text">Könntest du noch 6,000$ farmen? Dann lasse ich das Tickket solange offen. Danach können Wir euere Plots mergen! :)</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 15:50</span>
+          </div>
+          <div class="text">Ok weiß ich Bescheid ja machen wir so hab noch ne Frage zu was anderem</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 15:51</span>
+          </div>
+          <div class="text">Klar. stell Sie gerne!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 15:52</span>
+          </div>
+          <div class="text">Ik es ist viel los auf dem Server und ich weiß dass ihr gerade Mit dem Server viel beschäftigt seid aber würde gerne bis morgen Abend ne Antwort haben wegen meine Bewerbung für contant warte ja schon paar Tage länger und ja bin ehrlich überlege nen Rand höher zu holen aber will nd wenn die Chance für contant Rang noch offen ist</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 15:52</span>
+          </div>
+          <div class="text">Deswegen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 15:55</span>
+          </div>
+          <div class="text">Es freut  mich zu hören. dass du Interesse daran hast dem Team beizutreten.<br>Leider bin ich dafür die falsche Ansprechpartnerin, weil ich nicht dafür zuständig bin. Ich kann aber gerne nochmal Bescheid geben. Welche Ticketnummer hast du?<br><br>Hast du noch weitere Anliegen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 15:57</span>
+          </div>
+          <div class="text">Nein eig nicht kannst wenn du es weiter leitest auch sagen dass ich bis morgen Abend ne Antwort möchte weil warte halt fr schon paar Tage länger und ja</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 15:57</span>
+          </div>
+          <div class="text">Aber ich wünsch dann noch ein schön Tag und ja</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 15:58</span>
+          </div>
+          <div class="text">Das tut uns leid, dass du etwas länger warten musst. Derzeit sind wir mit Internen Updates beschäftigt die viel Zeit in ANspruch nehmen. <br><br>Welche Ticketnummer hast du?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:02</span>
+          </div>
+          <div class="text">Ja versteh ich ja auch sollt auch nd böse oder so rüber kommen aber wollt einfach nur nochmal nach fragen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:02</span>
+          </div>
+          <div class="text">Wait habe</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:02</span>
+          </div>
+          <div class="text">0007</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 16:03</span>
+          </div>
+          <div class="text">Vielen Dank</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:04</span>
+          </div>
+          <div class="text">Kein Thema</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 16:27</span>
+          </div>
+          <div class="text">Wir haben das Plot gemergt! &lt;@1431492488173981789&gt; <br><br>Viel spaß beim bebauen! <br><br>Liebe Grüße,<br>Angelina</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 16:27</span>
+          </div>
+          <div class="text">Kosten: 00,00$</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:27</span>
+          </div>
+          <div class="text">Danke und was mit den Münzen ?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:27</span>
+          </div>
+          <div class="text">Oha ja danke vielen Dank</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 16:27</span>
+          </div>
+          <div class="text">Brauchst nichts zahlen!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 16:27</span>
+          </div>
+          <div class="text">Kann ich diir sonst noch weiterhelfen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:27</span>
+          </div>
+          <div class="text">Danke</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:28</span>
+          </div>
+          <div class="text">Warte kurz Ben hat geschrieben</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:29</span>
+          </div>
+          <div class="text">Eig nd nein aber vielen Dank dafür aufjeden Fall</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">08.03.2026, 16:29</span>
+          </div>
+          <div class="text">Immer wieder gerne!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 16:30</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">Schließung angefordert ⏰</div>
+            <div class="embed-description">&lt;@1431492488173981789&gt;<br>&lt;@697366329073860669&gt; hat die Schließung dieses Tickets angefordert.<br><br>Das Ticket wird automatisch &lt;t:1772991044:R&gt; geschlossen,<br>es sei denn, du klickst auf <strong>&quot;Ticket behalten&quot;</strong>.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 08.03.2026, 16:31</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

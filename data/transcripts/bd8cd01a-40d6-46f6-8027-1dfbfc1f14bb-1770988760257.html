@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #9</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #9</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Tito27048</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1057251647920799794</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>12.02.2026, 20:10</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>[Beeotix] Oskar</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1423211437597130782</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Problembeschreibung</strong>  <br>Der Nutzer Tito27048 möchte GoldKunibert als Owner seines Minecraft-Plots hinzufügen, da beide gleich viel an diesem Plot arbeiten und er ihm vollen Zugriff gewähren möchte.<br><br><strong>Wichtige Details</strong>  <br>- <strong>Minecraft-Name</strong>: Tito27048  <br>- <strong>GoldKunibert</strong> soll als Owner hinzugefügt werden.  <br>- <strong>Begründung</strong>: Beide arbeiten gleich viel am Plot.  <br>- <strong>Plot-Management-System</strong>: Es gibt kein spezifisches System.  <br><br><strong>Beweise</strong>  <br>- Keine vorhanden.  <br><br><strong>Offene Fragen</strong>  <br>- Keine.  <br><br><strong>Nächster Schritt</strong>  <br>Bitte auf <strong>An Support senden</strong> klicken, um das Anliegen an das Team weiterzuleiten. Falls Buttons nicht sichtbar sind, bitte einen Screenshot der ersten Bot-Nachricht bereitstellen.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.02.2026, 20:10</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.02.2026, 20:10</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #9 - Allgemeiner Support ❓<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1057251647920799794&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1057251647920799794/46d34ae9c1c609da09979aef60d1dfb2.webp?size=64" alt="tito27048" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tito27048</span>
+            
+            <span class="timestamp">12.02.2026, 20:12</span>
+          </div>
+          <div class="text">Ich Mochte das GoldKunibert Auch owner von meinem Plot wird weil WIr Beide Gleichviel an diesem Plot Arbeiten Und möchte ihn Vollen zugriff drau geben</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.02.2026, 20:12</span>
+          </div>
+          <div class="text">Um deinem Anliegen nachzukommen, benötige ich ein paar zusätzliche Informationen:<br><br>1. <strong>Minecraft-Name</strong>: Wie lautet dein Minecraft-Name?<br>2. <strong>Plot-Details</strong>: Hast du bereits ein Plot-Management-System, und wenn ja, wie funktioniert es?<br>3. <strong>Begründung</strong>: Gibt es einen speziellen Grund, warum du GoldKunibert als Owner hinzufügen möchtest?<br><br>Sobald ich diese Informationen habe, kann ich dein Anliegen an das Team weiterleiten. Bitte klicke dann auf den Button <strong>An Support senden</strong>, um den Vorgang abzuschließen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1057251647920799794/46d34ae9c1c609da09979aef60d1dfb2.webp?size=64" alt="tito27048" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tito27048</span>
+            
+            <span class="timestamp">12.02.2026, 20:13</span>
+          </div>
+          <div class="text">1 GoldKunibert</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.02.2026, 20:13</span>
+          </div>
+          <div class="text">Vielen Dank für die Information. Es scheint, dass &quot;GoldKunibert&quot; dein Minecraft-Name ist. Ich benötige jedoch noch folgende Angaben, um dein Anliegen vollständig zu erfassen:<br><br>1. <strong>Dein Minecraft-Name</strong> (falls unterschiedlich zu GoldKunibert).<br>2. <strong>Plot-Details</strong>: Hast du ein Plot-Management-System, und wenn ja, wie funktioniert es?<br>3. <strong>Begründung</strong>: Gibt es einen speziellen Grund, warum du GoldKunibert als Owner hinzufügen möchtest?<br><br>Sobald ich alle Informationen habe, kann ich dein Anliegen an das Team weiterleiten. Bitte klicke dann auf den Button <strong>An Support senden</strong>, um den Vorgang abzuschließen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1057251647920799794/46d34ae9c1c609da09979aef60d1dfb2.webp?size=64" alt="tito27048" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tito27048</span>
+            
+            <span class="timestamp">12.02.2026, 20:14</span>
+          </div>
+          <div class="text">1 Mein Minecraft Name Ist Tito27048</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.02.2026, 20:14</span>
+          </div>
+          <div class="text">Vielen Dank, Tito27048. Damit habe ich deinen Minecraft-Namen. Um dein Anliegen weiterleiten zu können, benötige ich noch folgende Informationen:<br><br>1. <strong>Plot-Details</strong>: Hast du ein Plot-Management-System, und wenn ja, wie funktioniert es?<br>2. <strong>Begründung</strong>: Gibt es einen speziellen Grund, warum du GoldKunibert als Owner hinzufügen möchtest?<br><br>Bitte teile mir diese Informationen mit, damit ich alles zusammenfassen und an das Team weiterleiten kann. Klicke dann auf den Button <strong>An Support senden</strong>, um den Vorgang abzuschließen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1057251647920799794/46d34ae9c1c609da09979aef60d1dfb2.webp?size=64" alt="tito27048" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tito27048</span>
+            
+            <span class="timestamp">12.02.2026, 20:15</span>
+          </div>
+          <div class="text">1 Nein</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.02.2026, 20:15</span>
+          </div>
+          <div class="text">Danke für die schnelle Antwort, Tito27048. Um dein Anliegen an das Team weiterzuleiten, benötige ich noch eine letzte Information:<br><br>1. <strong>Begründung</strong>: Gibt es einen speziellen Grund, warum du GoldKunibert als Owner deines Plots hinzufügen möchtest?<br><br>Sobald ich diese Information habe, kann ich alles weitergeben. Bitte klicke dann auf den Button <strong>An Support senden</strong>, um den Vorgang abzuschließen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1057251647920799794/46d34ae9c1c609da09979aef60d1dfb2.webp?size=64" alt="tito27048" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tito27048</span>
+            
+            <span class="timestamp">12.02.2026, 20:15</span>
+          </div>
+          <div class="text">2 weil WIr Beide Gleichviel an diesem Plot Arbeiten Und möchte ihn Vollen zugriff drau geben</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.02.2026, 20:15</span>
+          </div>
+          <div class="text">Vielen Dank für die Informationen, Tito27048. Hier ist eine kurze Zusammenfassung deines Anliegens:<br><br>- <strong>Minecraft-Name</strong>: Tito27048<br>- <strong>GoldKunibert</strong> soll als Owner deines Plots hinzugefügt werden, da ihr beide gleich viel an diesem Plot arbeitet und du ihm vollen Zugriff geben möchtest.<br>- Es gibt kein spezifisches Plot-Management-System.<br><br>Bitte klicke auf den Button <strong>An Support senden</strong>, um dein Anliegen an das Team weiterzuleiten. Das Team wird sich dann um deinen Wunsch kümmern.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.02.2026, 20:15</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.02.2026, 20:15</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Problembeschreibung</strong>  <br>Der Nutzer Tito27048 möchte GoldKunibert als Owner seines Minecraft-Plots hinzufügen, da beide gleich viel an diesem Plot arbeiten und er ihm vollen Zugriff gewähren möchte.<br><br><strong>Wichtige Details</strong>  <br>- <strong>Minecraft-Name</strong>: Tito27048  <br>- <strong>GoldKunibert</strong> soll als Owner hinzugefügt werden.  <br>- <strong>Begründung</strong>: Beide arbeiten gleich viel am Plot.  <br>- <strong>Plot-Management-System</strong>: Es gibt kein spezifisches System.  <br><br><strong>Beweise</strong>  <br>- Keine vorhanden.  <br><br><strong>Offene Fragen</strong>  <br>- Keine.  <br><br><strong>Nächster Schritt</strong>  <br>Bitte auf <strong>An Support senden</strong> klicken, um das Anliegen an das Team weiterzuleiten. Falls Buttons nicht sichtbar sind, bitte einen Screenshot der ersten Bot-Nachricht bereitstellen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.02.2026, 20:19</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">12.02.2026, 20:19</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@1423211437597130782&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1423211437597130782/a17f550c0b283cf8601f24de9d5b3576.webp?size=64" alt="redstoner2240_61666" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">redstoner2240_61666</span>
+            
+            <span class="timestamp">12.02.2026, 20:21</span>
+          </div>
+          <div class="text">Hallo &lt;@1057251647920799794&gt;, leider können wir einfach so keinen anderen Spieler als Owner hinzufügen, das geht nur wenn GoldKunibert ein Plot oder mehrere neben deinem besitzt, dass unser Chef dann für euch zusammenmergen kann,</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1423211437597130782/a17f550c0b283cf8601f24de9d5b3576.webp?size=64" alt="redstoner2240_61666" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">redstoner2240_61666</span>
+            
+            <span class="timestamp">12.02.2026, 20:22</span>
+          </div>
+          <div class="text">Gerne kannst du dich diesbezüglich in diesem Ticket wieder melden</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1423211437597130782/a17f550c0b283cf8601f24de9d5b3576.webp?size=64" alt="redstoner2240_61666" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">redstoner2240_61666</span>
+            
+            <span class="timestamp">12.02.2026, 20:22</span>
+          </div>
+          <div class="text">Liebe Grüße Beeotix - BeeBlocks.net</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1057251647920799794/46d34ae9c1c609da09979aef60d1dfb2.webp?size=64" alt="tito27048" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tito27048</span>
+            
+            <span class="timestamp">13.02.2026, 11:30</span>
+          </div>
+          <div class="text">Er hat ein plot neben mir würde das Jetzt gehen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1423211437597130782/a17f550c0b283cf8601f24de9d5b3576.webp?size=64" alt="redstoner2240_61666" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">redstoner2240_61666</span>
+            
+            <span class="timestamp">13.02.2026, 12:57</span>
+          </div>
+          <div class="text">Ja klar, da benötigen wir nur noch die Einverständnis von ihm, dann würde ich es weitergeben das es ausgeführt wird</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 13:14</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1423211437597130782/a17f550c0b283cf8601f24de9d5b3576.webp?size=64" alt="redstoner2240_61666" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">redstoner2240_61666</span>
+            
+            <span class="timestamp">13.02.2026, 13:14</span>
+          </div>
+          <div class="text">&lt;@1323243130585223242&gt; Würdest du bitte deine Einverständis hier erneut senden</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1323243130585223242/a9f71815479369d8dc4f953ae8cf83b3.webp?size=64" alt="goldkunibert" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">goldkunibert</span>
+            
+            <span class="timestamp">13.02.2026, 13:15</span>
+          </div>
+          <div class="text">Ja ich bin damit einverstanden das der Plot von mir und tito germerged wird</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1423211437597130782/a17f550c0b283cf8601f24de9d5b3576.webp?size=64" alt="redstoner2240_61666" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">redstoner2240_61666</span>
+            
+            <span class="timestamp">13.02.2026, 13:16</span>
+          </div>
+          <div class="text">Alles klar, vielden Dankl dir an der Stelle, ich gebe es an @4bxn weiter das es schnellsrtmöglich umgesetzt wird, wenn ich euch sonst nichtmehr helfen kann würde ich das dicket schließen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1323243130585223242/a9f71815479369d8dc4f953ae8cf83b3.webp?size=64" alt="goldkunibert" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">goldkunibert</span>
+            
+            <span class="timestamp">13.02.2026, 13:17</span>
+          </div>
+          <div class="text">Er hats schon erledigt</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1423211437597130782/a17f550c0b283cf8601f24de9d5b3576.webp?size=64" alt="redstoner2240_61666" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">redstoner2240_61666</span>
+            
+            <span class="timestamp">13.02.2026, 13:18</span>
+          </div>
+          <div class="text">Alles klar, dann schließe ich das Ticket jetzt</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 13:18</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">Schließung angefordert ⏰</div>
+            <div class="embed-description">&lt;@1057251647920799794&gt;<br>&lt;@1423211437597130782&gt; hat die Schließung dieses Tickets angefordert.<br><br>Das Ticket wird automatisch &lt;t:1770992301:R&gt; geschlossen,<br>es sei denn, du klickst auf <strong>&quot;Ticket behalten&quot;</strong>.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 13.02.2026, 13:19</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

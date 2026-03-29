@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #14</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #14</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>bungee ™</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 260388846108147713</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>28.02.2026, 19:34</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>GoldKunibert</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1323243130585223242</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Spieler melden  <br><br><strong>Problembeschreibung</strong>  <br>Der Spieler TkTrolex wird wegen <strong>Beleidigung</strong> und <strong>Werbung</strong> gemeldet.<br><br><strong>Wichtige Details</strong>  <br>- <strong>Gemeldete Person:</strong> TkTrolex  <br>- <strong>Tatbestand:</strong> Beleidigung und Werbung  <br>- <strong>Zeitpunkt:</strong> Heute um 20:35  <br>- <strong>Ort:</strong> Citybuild Spawn  <br><br><strong>Beweise</strong>  <br>- Anhänge (Screenshot)  <br><br><strong>Nächster Schritt</strong>  <br>Bitte klicke auf den Button <strong>An Support senden</strong>, um die Meldung an das Team weiterzuleiten. Falls der Button nicht sichtbar ist, lass es mich bitte wissen.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 19:34</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 19:34</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #14 - Spieler melden 🚨<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@260388846108147713&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/260388846108147713/b153742dc628a0507d3432b9792302a8.webp?size=64" alt="bungeedev" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bungeedev</span>
+            
+            <span class="timestamp">28.02.2026, 19:34</span>
+          </div>
+          
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1477388549123997828/1477388568497361109/image.png?ex=69a494d3&is=69a34353&hm=ea4b7b2d4f267c6447152aa5c66e77ff57894df3cfe3996a6d2c04d23cbaa7a9&" target="_blank" class="attachment">image.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 19:34</span>
+          </div>
+          <div class="text">Um die Meldung zu bearbeiten, benötige ich noch einige Informationen:<br><br>1. <strong>Wer</strong> wird gemeldet?<br>2. <strong>Was</strong> hat die Person getan?<br>3. <strong>Wann</strong> ist es passiert? (Datum und Uhrzeit)<br>4. Auf welchem <strong>Server</strong> oder in welcher <strong>Welt</strong> war es?<br><br>Da du bereits einen Anhang hochgeladen hast, danke ich dir dafür. <br><br>Bitte teile mir die fehlenden Informationen mit, damit ich alles an das Team weiterleiten kann.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/260388846108147713/b153742dc628a0507d3432b9792302a8.webp?size=64" alt="bungeedev" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bungeedev</span>
+            
+            <span class="timestamp">28.02.2026, 19:34</span>
+          </div>
+          <div class="text">TkTrolex<br><br>-</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 19:34</span>
+          </div>
+          <div class="text">Vielen Dank für die erste Information.<br><br>Ich benötige noch folgende Details, um die Meldung vollständig zu erfassen:<br><br>1. <strong>Was</strong> hat TkTrolex getan?<br>2. <strong>Wann</strong> ist es passiert? (Datum und Uhrzeit)<br>3. Auf welchem <strong>Server</strong> oder in welcher <strong>Welt</strong> war es?<br>4. Gibt es <strong>Beweise</strong> (Screenshots oder Videos)?<br><br>Bitte teile mir diese Informationen mit, damit ich alles an das Team weiterleiten kann.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/260388846108147713/b153742dc628a0507d3432b9792302a8.webp?size=64" alt="bungeedev" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bungeedev</span>
+            
+            <span class="timestamp">28.02.2026, 19:35</span>
+          </div>
+          <div class="text">Beleidigt + Werbung<br><br>20:35, heute<br><br>Citybuild Spawn</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1477388549123997828/1477388735875125359/image.png?ex=69a494fb&is=69a3437b&hm=9de1603b054b65ecf1d7580ca7bc01c1b5f9ae0583a72d25b8f06ed64ae52abb&" target="_blank" class="attachment">image.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 19:35</span>
+          </div>
+          <div class="text">Vielen Dank für die Informationen.<br><br>Hier ist die Zusammenfassung deiner Meldung:<br><br>- <strong>Gemeldete Person:</strong> TkTrolex<br>- <strong>Tatbestand:</strong> Beleidigung und Werbung<br>- <strong>Zeitpunkt:</strong> Heute um 20:35<br>- <strong>Ort:</strong> Citybuild Spawn<br>- <strong>Beweis:</strong> Anhänge (Screenshot)<br><br>Bitte klicke nun auf den Button <strong>An Support senden</strong>, um die Meldung an das Team weiterzuleiten. <br><br>Wenn du den Button nicht finden kannst, lass es mich bitte wissen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 19:35</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 19:35</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Spieler melden  <br><br><strong>Problembeschreibung</strong>  <br>Der Spieler TkTrolex wird wegen <strong>Beleidigung</strong> und <strong>Werbung</strong> gemeldet.<br><br><strong>Wichtige Details</strong>  <br>- <strong>Gemeldete Person:</strong> TkTrolex  <br>- <strong>Tatbestand:</strong> Beleidigung und Werbung  <br>- <strong>Zeitpunkt:</strong> Heute um 20:35  <br>- <strong>Ort:</strong> Citybuild Spawn  <br><br><strong>Beweise</strong>  <br>- Anhänge (Screenshot)  <br><br><strong>Nächster Schritt</strong>  <br>Bitte klicke auf den Button <strong>An Support senden</strong>, um die Meldung an das Team weiterzuleiten. Falls der Button nicht sichtbar ist, lass es mich bitte wissen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 19:35</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 19:35</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@1323243130585223242&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 19:36</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1323243130585223242/a9f71815479369d8dc4f953ae8cf83b3.webp?size=64" alt="goldkunibert" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">goldkunibert</span>
+            
+            <span class="timestamp">28.02.2026, 19:36</span>
+          </div>
+          <div class="text">Hey &lt;@260388846108147713&gt;,<br>Danke für deine Meldung<br>Wir werden uns darum kümmern.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/260388846108147713/b153742dc628a0507d3432b9792302a8.webp?size=64" alt="bungeedev" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bungeedev</span>
+            
+            <span class="timestamp">28.02.2026, 19:36</span>
+          </div>
+          <div class="text">Korekt danke</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">28.02.2026, 19:38</span>
+          </div>
+          <div class="text">Dange dir Bungee! Wurde gebannt ❤️</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 19:38</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">Schließung angefordert ⏰</div>
+            <div class="embed-description">&lt;@260388846108147713&gt;<br>&lt;@536220784385851392&gt; hat die Schließung dieses Tickets angefordert.<br><br>Das Ticket wird automatisch &lt;t:1772314726:R&gt; geschlossen,<br>es sei denn, du klickst auf <strong>&quot;Ticket behalten&quot;</strong>.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/260388846108147713/b153742dc628a0507d3432b9792302a8.webp?size=64" alt="bungeedev" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bungeedev</span>
+            
+            <span class="timestamp">28.02.2026, 19:40</span>
+          </div>
+          <div class="text">&lt;3</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 28.02.2026, 19:40</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

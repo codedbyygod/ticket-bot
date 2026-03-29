@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #42</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #42</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>BiErLiEbE</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 416110370781003777</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>07.03.2026, 20:36</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>bxn</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 536220784385851392</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Bewerbung  <br>Kategorie: Helfer Bewerbung  <br><br><strong>Name:</strong> Alex (Ingame: Bierliebe)  <br><strong>Alter:</strong> 33 Jahre  <br><strong>Motivation:</strong> Alex möchte als Helfer im Team unterstützen, da er sich gut in andere Spieler hineinversetzen kann und Erfahrung im Umgang mit Problemen hat.  <br><strong>Erfahrung:</strong> Er ist vertraut mit <strong>CoreProtect</strong> und hat Erfahrung im <strong>Bearbeiten von Tickets</strong>.  <br><strong>Verfügbarkeit:</strong> Unter der Woche ist Alex aufgrund seiner Arbeit eingeschränkt, kann jedoch am Wochenende aktiver sein.  <br><strong>Konfliktmanagement:</strong> Alex hat noch keine spezifische Antwort auf den Umgang mit Konflikten zwischen Spielern gegeben.  <br><br>Zusätzliche Informationen zu seinen Erfahrungen in der Unterstützung von Spielern und seiner Herangehensweise an Konflikte sind noch ausstehend.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">07.03.2026, 20:36</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">07.03.2026, 20:36</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #42 - Helfer Bewerbung 🤝<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@416110370781003777&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/416110370781003777/092ff1afbda72307f88cd104b534acd5.webp?size=64" alt="bierliebe" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bierliebe</span>
+            
+            <span class="timestamp">07.03.2026, 20:39</span>
+          </div>
+          <div class="text">Hallo ich bin der Alex, Ingame Bierliebe, ich würde euch als Helfer unterstützen in eurem Team, ich bin vertraut mit coreprotect, sowie im bearbeiten im Ticketsystem durch mein altes Alter von 33 Jahren kann ich mich in andrere Spieler hineinversetzen und mit diesen reden sowie Sachlagen verstehen und diese gemeinsam mit den Spielern verarbeiten und gemeinsam an einer Lösung des Tickets/Problems zu lösen.<br>Auch im Team versuche Ich mich einzubringen und Lösungen sowie Vorschläge mit einzubringen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">07.03.2026, 20:39</span>
+          </div>
+          <div class="text">Hallo Alex,<br><br>vielen Dank für deine Bewerbung als Helfer. Ich habe einige Informationen, die ich gerne noch sammeln würde, um deine Bewerbung besser weiterzuleiten:<br><br>1. Warum möchtest du Helfer werden? <br>2. Welche Erfahrungen hast du konkret in der Unterstützung von Spielern oder in ähnlichen Rollen?<br>3. Wie viel Zeit kannst du pro Woche investieren, um das Team zu unterstützen?<br>4. Wie würdest du mit Konflikten zwischen Spielern umgehen?<br><br>Sobald ich deine Antworten habe, kann ich deine Bewerbung an das Team weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/416110370781003777/092ff1afbda72307f88cd104b534acd5.webp?size=64" alt="bierliebe" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bierliebe</span>
+            
+            <span class="timestamp">07.03.2026, 20:40</span>
+          </div>
+          <div class="text">zu punkt 3 bin ich etwas eingeschränkt da ich unter der woche arbeiten gehe und meist nach feierabend nicht unbedingt on bin, je nach lust und laune, aber am wochenende wäre ich aktiver</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">07.03.2026, 20:40</span>
+          </div>
+          <div class="text">Danke für die Rückmeldung, Alex. Ich fasse deine bisherigen Informationen zusammen und benötige noch ein paar Details:<br><br>- Warum möchtest du Helfer werden?<br>- Welche Erfahrungen hast du konkret in der Unterstützung von Spielern oder in ähnlichen Rollen?<br>- Wie würdest du mit Konflikten zwischen Spielern umgehen?<br><br>Sobald ich diese Informationen habe, kann ich deine Bewerbung an das Team weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">07.03.2026, 20:40</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">07.03.2026, 20:40</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Bewerbung  <br>Kategorie: Helfer Bewerbung  <br><br><strong>Name:</strong> Alex (Ingame: Bierliebe)  <br><strong>Alter:</strong> 33 Jahre  <br><strong>Motivation:</strong> Alex möchte als Helfer im Team unterstützen, da er sich gut in andere Spieler hineinversetzen kann und Erfahrung im Umgang mit Problemen hat.  <br><strong>Erfahrung:</strong> Er ist vertraut mit <strong>CoreProtect</strong> und hat Erfahrung im <strong>Bearbeiten von Tickets</strong>.  <br><strong>Verfügbarkeit:</strong> Unter der Woche ist Alex aufgrund seiner Arbeit eingeschränkt, kann jedoch am Wochenende aktiver sein.  <br><strong>Konfliktmanagement:</strong> Alex hat noch keine spezifische Antwort auf den Umgang mit Konflikten zwischen Spielern gegeben.  <br><br>Zusätzliche Informationen zu seinen Erfahrungen in der Unterstützung von Spielern und seiner Herangehensweise an Konflikte sind noch ausstehend.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">07.03.2026, 20:52</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">07.03.2026, 20:52</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@536220784385851392&gt; hat deine Bewerbung übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/416110370781003777/092ff1afbda72307f88cd104b534acd5.webp?size=64" alt="bierliebe" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bierliebe</span>
+            
+            <span class="timestamp">09.03.2026, 22:04</span>
+          </div>
+          <div class="text">heute ist wohl ein langer tag</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">09.03.2026, 23:44</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">10.03.2026, 13:28</span>
+          </div>
+          <div class="text">War die ganze Nacht wach, da wir in den letzten Tagen damit beschäftigt waren den Hoster zu wechseln. Ich werde mich nach dem Mittags Stream bei dir melden 👍</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">10.03.2026, 18:49</span>
+          </div>
+          <div class="text">Also besser später als nie…<br><br>Was mich besonderes interessieren würde ist:<br>Wie viel Zeit du durchschnittlich auch in der Woche hast? <br>Warst du bereits in anderen Server Teams? (Wenn ja: In welchen?)<br>Hast du noch interessante Erfahrungen oder Fähigkeiten die du an den Tisch bringst?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/416110370781003777/092ff1afbda72307f88cd104b534acd5.webp?size=64" alt="bierliebe" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bierliebe</span>
+            
+            <span class="timestamp">10.03.2026, 19:44</span>
+          </div>
+          <div class="text">durschnittlich unter der Woche beschränkt sich je nach lust und laune wie es in der arbeit läuft, das kann ich nicht unbedingt äußern die Zeit<br><br>Ich war in anderen Servern als Team Mitglied doch diese waren kleine Server und sind dann nach und nach zu bruch gegangen durch fehlende Anzahl an Usern<br><br>Interesssante Erfahrungen oder Fähigkeiten, ich selbst kann zwar nicht sonderlich gut bauen aber kann sehr gut verbesserungen mit einbringen das was den buildern helfen würde, bzw. könnte das mit den nötigen berechtigungen und unter aufsicht umsetzen</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 11.03.2026, 18:04</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

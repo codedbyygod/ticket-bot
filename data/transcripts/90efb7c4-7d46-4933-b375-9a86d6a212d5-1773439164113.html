@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #7</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #7</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>TTV_NitsujHD</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1431492488173981789</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>27.02.2026, 20:40</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>[Beeotix] Oskar</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1423211437597130782</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Bewerbung  <br>Kategorie: Content Creator Bewerbung  <br><br><strong>Problembeschreibung</strong>  <br>Nutzer bewirbt sich als Content Creator und Video-Helfer für den Server.<br><br><strong>Wichtige Details</strong>  <br>- <strong>Plattform:</strong> TikTok  <br>- <strong>Follower:</strong> Über <strong>1.000</strong> auf dem Hauptaccount  <br>- <strong>Content-Art:</strong> <strong>Live-Erklärung</strong>, <strong>Unterhaltung</strong>, <strong>Videos</strong>  <br>- <strong>Beispiele:</strong> Keine eigenen Videos, Kenntnisse über erfolgreiche Reichweitenstrategien von anderen Servern  <br>- <strong>Alter:</strong> <strong>17</strong>, bald <strong>18</strong>  <br>- Nutzer plant, fast jeden Abend zu streamen und zweimal pro Woche Inhalte hochzuladen (einmal <strong>Tutorial</strong>, einmal <strong>Unterhaltung</strong>).<br><br><strong>Beweise</strong>  <br>- Keine eigenen Videos vorhanden.<br><br><strong>Nächster Schritt</strong>  <br>Nutzer soll auf <strong>An Support senden</strong> klicken.  <br>Falls Buttons nicht sichtbar: Hinweis „Buttons nicht sichtbar&quot; + Screenshot der ersten Bot-Nachricht nötig.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">27.02.2026, 20:40</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">27.02.2026, 20:40</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #7 - Content Creator Bewerbung 🎬<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1431492488173981789&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">27.02.2026, 20:43</span>
+          </div>
+          <div class="text">Einen Wunderschönen guten Abend Team, und Ben der grad live ist haha Finger Bruch ist da alle likes auf Handy getippt haha.<br><br>Ich würd mich gern als contant streamer und Video Helfer bewerben. <br><br>Warum ? Ist ganz einfach <br>Ich hab Spaß daran den Server zu unterstützen und denke dass ich die Chance kriegen kann eine größere Reichweite aufzubauen.<br><br>Ich würd mich sehr freuen wenn ich angenommen werde weil als Helfer gescheitert ist und ja.<br><br>Hab nen Kollegen der auch streamt und bei Fragen kann ich halt immer Hilfe kriegen und ja</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">27.02.2026, 20:43</span>
+          </div>
+          <div class="text">Guten Abend! Vielen Dank für deine Bewerbung als Content Creator. Um deine Bewerbung vollständig zu erfassen, benötige ich noch einige Informationen:<br><br>1. Auf welchen Plattformen bist du aktiv (z. B. Twitch, YouTube, etc.)?<br>2. Wie viele Follower oder Abonnenten hast du auf diesen Plattformen?<br>3. Welche Art von Content erstellst du (z. B. Livestreams, Let&#039;s Plays, Tutorials)?<br>4. Kannst du mir ein Beispiel für deinen Content nennen (z. B. Link zu einem Video)?<br><br>Sobald ich diese Informationen habe, leite ich deine Bewerbung an das Team weiter. Vielen Dank!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">27.02.2026, 20:47</span>
+          </div>
+          <div class="text">1. überwiegend nur TikTok weil man da die meisten Menschen erreichen kann.<br><br>2. ich besitze auf mein Main acc ohne Videos über 1 k follower und würde denn voll für BeeBlocks zur Verfügung stellen.<br><br>3. alles Erklärung Live Unterhaltung Videos alles <br><br>4. besitze keine Videos aber weiß von anderen erfolgreichen Servern wie die Reichweite kriegen und würd dies auch anwesenden.<br><br>Würd mich wie gesagt freuen über die Annahme bin 17 deswegen ist es als Helfer gescheitert werde aber dieses Jahr 18 und hab voll Bock. <br><br>Würd so gut wie jeden Abend streamen und 2 mal in Woche uplouden einmal Tutorial und Unterhaltung</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">27.02.2026, 20:47</span>
+          </div>
+          <div class="text">Vielen Dank für die zusätzlichen Informationen zu deiner Bewerbung. Hier ist eine kurze Zusammenfassung:<br><br>- <strong>Plattform:</strong> TikTok<br>- <strong>Follower:</strong> Über 1.000 auf deinem Hauptaccount<br>- <strong>Content-Art:</strong> Live-Erklärung, Unterhaltung, Videos<br>- <strong>Beispiele:</strong> Keine eigenen Videos, aber Kenntnisse über erfolgreiche Reichweitenstrategien von anderen Servern<br>- <strong>Alter:</strong> 17, bald 18<br><br>Ich werde deine Bewerbung mit diesen Informationen an das Team weiterleiten. Bitte klicke auf den Button <strong>An Support senden</strong> oben im Ticket, um die Übergabe abzuschließen. <br><br>Vielen Dank für dein Interesse und deine Unterstützung!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">27.02.2026, 20:47</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">27.02.2026, 20:47</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Bewerbung  <br>Kategorie: Content Creator Bewerbung  <br><br><strong>Problembeschreibung</strong>  <br>Nutzer bewirbt sich als Content Creator und Video-Helfer für den Server.<br><br><strong>Wichtige Details</strong>  <br>- <strong>Plattform:</strong> TikTok  <br>- <strong>Follower:</strong> Über <strong>1.000</strong> auf dem Hauptaccount  <br>- <strong>Content-Art:</strong> <strong>Live-Erklärung</strong>, <strong>Unterhaltung</strong>, <strong>Videos</strong>  <br>- <strong>Beispiele:</strong> Keine eigenen Videos, Kenntnisse über erfolgreiche Reichweitenstrategien von anderen Servern  <br>- <strong>Alter:</strong> <strong>17</strong>, bald <strong>18</strong>  <br>- Nutzer plant, fast jeden Abend zu streamen und zweimal pro Woche Inhalte hochzuladen (einmal <strong>Tutorial</strong>, einmal <strong>Unterhaltung</strong>).<br><br><strong>Beweise</strong>  <br>- Keine eigenen Videos vorhanden.<br><br><strong>Nächster Schritt</strong>  <br>Nutzer soll auf <strong>An Support senden</strong> klicken.  <br>Falls Buttons nicht sichtbar: Hinweis „Buttons nicht sichtbar&quot; + Screenshot der ersten Bot-Nachricht nötig.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">27.02.2026, 21:49</span>
+          </div>
+          <div class="text">Moin weiß nd ob ich noch was hinzufügen kann haha aber war vorhin kurz live halbe Stunde mit beschreiben [ MC=BeeBlocks.Net]. Hab ich einmal ohne angenommen zu werden trotzdem gemacht um zu schauen was geschieht unerwartet viele leute waren drinne hier 2,3 Bilder davon</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">27.02.2026, 21:50</span>
+          </div>
+          
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1477042822526931005/1477060252510978078/IMG_1015.jpg?ex=69b5d80e&is=69b4868e&hm=c61a075b871e90b68403e5731517ee203046b20fe36d20384a56b8cec69fba62&" target="_blank" class="attachment">IMG_1015.jpg</a><a href="https://cdn.discordapp.com/attachments/1477042822526931005/1477060253895098478/IMG_1011.jpg?ex=69b5d80e&is=69b4868e&hm=bfe8fbfd52fe49a7f11b26fcb35a1112824c871d99ceff19e1edaf036baa3aab&" target="_blank" class="attachment">IMG_1011.jpg</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 09:07</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 09:07</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@1094578980209823764&gt; hat deine Bewerbung übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">28.02.2026, 11:10</span>
+          </div>
+          <div class="text">Hi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 15:31</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">28.02.2026, 15:31</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket abgegeben 🔄<br>&lt;@1094578980209823764&gt; hat diese Bewerbung abgegeben. Es kann jetzt von einem anderen Teammitglied übernommen werden.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">28.02.2026, 19:43</span>
+          </div>
+          <div class="text">Hey NitsujHD, haben das Ticket wargenommen und ich werde versuchen mich bis Morgen Abend zu melden</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">28.02.2026, 19:44</span>
+          </div>
+          <div class="text">Alles klar weiß ich Bescheid schönen Abend noch</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">01.03.2026, 00:59</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">01.03.2026, 00:59</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@1423211437597130782&gt; hat deine Bewerbung übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">01.03.2026, 06:19</span>
+          </div>
+          <div class="text">Moin und schönen guten Morgen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">01.03.2026, 20:03</span>
+          </div>
+          <div class="text">Hi ich bin’s nochmal hoffe fr so sehr dass ich angenommen werde weil es ja mit Bewerbung fürs Team nd geklappt hat aber ja. Hoffe das ich morgen ne Info kriege, weil ich viele Ideen schon habe für Videos und denke dass die geil ankommen würde und ja ich gehe jetzt pennen wünsch euch noch schöne Rest Woche und bis hoffentlich morgen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">02.03.2026, 20:27</span>
+          </div>
+          <div class="text">Kurzer zwischen Stopp hab Upgrade was zu Schauer betrifft</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1477042822526931005/1478126678256517130/IMG_1067.jpg?ex=69b5c4be&is=69b4733e&hm=65d5064a0612ce63feb5f0591f4157208b8f0e9f64a0ecba497d0df2d1c4c1b6&" target="_blank" class="attachment">IMG_1067.jpg</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">02.03.2026, 20:27</span>
+          </div>
+          <div class="text">Zweites Mal live gewesen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">02.03.2026, 20:27</span>
+          </div>
+          <div class="text">Jemals</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">03.03.2026, 19:23</span>
+          </div>
+          <div class="text">Hi will fr nd nerven oder so wollt aber einfach mal nachfragen wie es aussieht warte schon seid paar tagen und ja</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">04.03.2026, 17:40</span>
+          </div>
+          <div class="text">Hey, danke dir erstmal nochmals für deine Bewerbung!<br>Beim Content-Rang geht es bei uns nicht nur ums Streamen. Content-Mitglieder übernehmen auch Aufgaben außerhalb des Streams, zum Beispiel Designs erstellen, Inhalte vorbereiten oder generell aktiv bei Medien und Projekten rund um den Server mithelfen.<br>Deine Bewerbung wirkt aber deutlich stärker auf den Streaming-Bereich fokussiert. Deshalb würde sie aktuell eher zu unserem Media-Rang passen.<br>Wenn dein Fokus hauptsächlich auf dem Streamen liegt, kannst du dich gerne dafür bewerben. Hättest du daran grundsetzlich Interesse? Falls ja kann ich dir dazu gerne mehr Informationen zu Vorgaben und Anforderungen geben 👍</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">04.03.2026, 17:45</span>
+          </div>
+          <div class="text">Also mein Fokus grundlegend sind schon Videos weil sich kaum wer live streams von klein creator anschauen wird aber ich werde auch am Wochen Ende bei Gelegenheit oder mal in der Woche abends live gehen wo dann auch um die  100 Zuschauer gleichzeitig zu schalten nach bewissen Minuten und Design tuhe ich gerne mein Profilbild hab ich selber Design und die alten die ich hatte genau so und ja wollt nur zeigen was bei den streams bei rum kommt weil man dass so nd nachverfolgen kann wenn ein Stream beendet ist <br><br>Und ich bedanke mich vielmals für die Rückmeldung hat mich sehr gefreut</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">04.03.2026, 18:05</span>
+          </div>
+          <div class="text">Wirklich sehr dachte die Bewerbung ist durchgerutscht oder so</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">04.03.2026, 19:18</span>
+          </div>
+          <div class="text">Würd den größten Hauptwerk von mein contant ab BeeBlocks richten selbstverständlich mit Server präsentieren usw. Aber auch bisschen Unterhaltung</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">06.03.2026, 21:48</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">07.03.2026, 10:54</span>
+          </div>
+          <div class="text">?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 16:15</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">08.03.2026, 16:27</span>
+          </div>
+          <div class="text">Hey &lt;@1431492488173981789&gt;, wir habe nochmal darüber nachgedacht.<br><br>Wir geben dir den Media-Rang testweise für 1 Wochen. In der Zeit kannst du zeigen, was für Content du rund um den Server machst. Es wäre gut, wenn du deine Streams grob dokumentierst (Datum und ungefähre Stream Dauer), damit wir deine Aktivität nachvollziehen können.<br><br>Nach den zwei Wochen schauen wir uns dann gemeinsam an, wie es gelaufen ist 👍</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:28</span>
+          </div>
+          <div class="text">Ok alles klar weiß ich Bescheid machen wir so vielen Dank</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:30</span>
+          </div>
+          <div class="text">Das kommt auf Ernst komplett unerwartet haha vielen Dank dafür und kein Problem hab schon paar Ideen für Videos und uploude jeden zweiten wenn die Zeit es hergibt</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:32</span>
+          </div>
+          <div class="text">Hätte noch ne Frage was zum contant betrifft und dem Server</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">08.03.2026, 16:32</span>
+          </div>
+          <div class="text">Okay stell die gerne und ich versuche sie später zu beantworten sobald ich Zeit habe</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">08.03.2026, 16:33</span>
+          </div>
+          <div class="text">Kann ich jetzt theoretisch gesehen für den contant auch andere custom holen für Videos und danach verbrennen oder so ? Bin ein ehrlicher Mensch alles gut aber kannst dich auch selbst davon überzeugen lassen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">09.03.2026, 13:32</span>
+          </div>
+          <div class="text">&lt;@536220784385851392&gt; das ist das was ich meine keyframe bedeutet nur dass der ganze Bildschirm im Stream nd gedeckt ist</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1477042822526931005/1480558893099651214/IMG_1132.jpg?ex=69b5636b&is=69b411eb&hm=d7fff8faaea1635cc79590461d0bb925355c2fd2452fdb4acfc08fbe225c1c34&" target="_blank" class="attachment">IMG_1132.jpg</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">13.03.2026, 20:03</span>
+          </div>
+          <div class="text">Hi Ben ich wollt mich nochmal entschuldigen falls Misstverständnisse entstanden sind, aber ich hatte weder die absicht mich besser darstellen zu lassen wegen Media Rang oder den Server zu Schaden. Ich will wirklich reinweg nur Helfen und bei dem Gespräch hätte ich nd nur negative sachen genannt auch positive und Verbesserungsvorschläge. Ich bin eigentlich kein Mensch der gerne Streitet sondern ein Mensch der Helfen will ich wollt nur dass du  bescheid weist. Ich respektiere das Team und auch dich für den coolen server und ja Schönen abend noch.<br><br>Gruß Justin  <br>&lt;@536220784385851392&gt;</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">13.03.2026, 20:05</span>
+          </div>
+          <div class="text">Ich habe auch gleichzeitig eine Bewerbung für Helfer gemacht und wenn ich diesmal abgelehnt werde dann ist es so muss ich dann akzeptieren</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">13.03.2026, 20:05</span>
+          </div>
+          <div class="text">Bewerbung für den Helfer-Rang auf BeeBlocks.net<br><br>Hallo liebes BeeBlocks-Team,<br><br>hiermit möchte ich mich erneut als Helfer auf eurem Server bewerben.<br><br>Mir ist bewusst, dass meine vorherigen Bewerbungen bereits zweimal abgelehnt wurden. Die Gründe dafür kann ich nachvollziehen. Trotzdem möchte ich mich erneut bewerben, weil mir der Server sehr wichtig ist und ich weiterhin motiviert bin, Teil des Teams zu werden und aktiv zu helfen.<br><br>Meine Motivation ist es, dazu beizutragen, dass Spieler eine gute Zeit auf BeeBlocks haben. Besonders wichtig ist mir, neuen Spielern den Einstieg zu erleichtern, Fragen zu beantworten und bei Problemen schnell zu helfen. Gleichzeitig möchte ich dazu beitragen, dass auch langjährige Spieler weiterhin Spaß am Server haben. Ein freundliches und hilfsbereites Team ist meiner Meinung nach einer der wichtigsten Faktoren für eine starke Community.<br><br>Meine Stärken:<br><br>Kommunikationsfähigkeit<br><br>Teamfähigkeit<br><br>Ehrlichkeit und Zuverlässigkeit<br><br>Geduld im Umgang mit Spielern<br><br>Hilfsbereitschaft<br><br>Verantwortungsbewusstsein</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">13.03.2026, 20:05</span>
+          </div>
+          <div class="text">Erfahrungen mit Minecraft-Servern:<br>Ich habe bereits auf mehreren Servern beim Aufbau geholfen und kenne daher viele Abläufe im Hintergrund. Außerdem habe ich viel Erfahrung als Spieler gesammelt und weiß, welche Fragen oder Probleme häufig auftreten.<br><br>Aktivität:<br>Ich kann in der Regel täglich ab etwa 18 Uhr online sein. Über Discord bin ich ebenfalls erreichbar, wenn ich markiert oder privat angeschrieben werde (Antwortzeit meistens 5–10 Minuten).<br><br>Schwächen:<br>Ich habe eine Lese-Rechtschreib-Schwäche. Trotzdem achte ich darauf, mir beim Schreiben Zeit zu nehmen, damit meine Nachrichten verständlich bleiben.<br><br>Zusätzliche Angaben:<br>Aktuell besitze ich den Media-Rang auf dem Server. Falls ich als Helfer angenommen werde, würde ich diesen selbstverständlich abgeben. Trotzdem würde ich weiterhin Videos über BeeBlocks erstellen, um den Server weiter zu unterstützen und neue Spieler zu erreichen. Zusätzlich streame ich gelegentlich am Wochenende abends.<br><br>Gründe, warum ich gut ins Team passen würde:<br><br>Ich bin sehr aktiv auf dem Server und kenne viele Spieler sowie typische Probleme im Chat.<br><br>Durch meinen Media-Rang und meine Inhalte bringe ich bereits Aufmerksamkeit und neue Spieler auf den Server.<br><br>Ich bin geduldig und bleibe auch in stressigen Situationen ruhig.<br><br>Ich arbeite gerne im Team und respektiere Entscheidungen der Teamleitung.<br><br>Ich denke lösungsorientiert und versuche immer, Probleme schnell und fair zu klären.<br><br>Ich möchte langfristig Teil der Community bleiben und den Server aktiv unterstützen.<br><br>Persönliche Angaben:<br>Name: Justin<br>Ingame-Name: TTVNitsujHD<br>Alter: 17 Jahre<br>Geburtsdatum: 10.12.2008<br><br>Ausbildung:<br>Elektroniker für Energie- und Gebäudetechnik<br>Zusätzlich im Bereich Sicherheitstechnik (Brandmelde- und Einbruchanlagen)<br><br>Ich würde mich sehr über eine Rückmeldung freuen und bedanke mich für eure Zeit beim Lesen meiner Bewerbung.<br><br>Mit freundlichen Grüßen<br>Justin</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">13.03.2026, 20:06</span>
+          </div>
+          <div class="text">Und Videos würde ich dennoch weiterhin machen auch wenn ich helfer werden sollte</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">13.03.2026, 20:06</span>
+          </div>
+          <div class="text">Schönen Abend noch</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 13.03.2026, 21:59</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

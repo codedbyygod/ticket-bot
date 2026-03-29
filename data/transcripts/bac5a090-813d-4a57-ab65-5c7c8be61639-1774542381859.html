@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #128</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #128</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>files</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1278794963710246966</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>25.03.2026, 18:49</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Bewerbung  <br>Kategorie: Media Bewerbung  <br><br>- <strong>Plattformen</strong>: Twitch und TikTok  <br>- <strong>Follower</strong>: 15 auf Twitch, 1400 auf TikTok  <br>- <strong>Content</strong>: Live-Streaming auf Twitch, Videos auf TikTok (z. B. Erklärvideo über den Server)  <br>- <strong>Aktivität</strong>: Mindestens 2 Stunden live pro Tag auf Twitch und 1 Video pro Tag auf TikTok  <br><br>Bitte klicke auf den Button <strong>An Support senden</strong>, um deine Bewerbung an das Team weiterzuleiten. Vielen Dank für dein Interesse und deine Bewerbung!</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:49</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:49</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #128 - Media Bewerbung 📸<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1278794963710246966&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/2.png" alt="aberdu_" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">aberdu_</span>
+            
+            <span class="timestamp">25.03.2026, 18:51</span>
+          </div>
+          <div class="text">hi ich würde gerne media werden bin momentan auch live auf twitch, ich werde jeden tag mindestens 2 stunden auf beeblocks streamen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:52</span>
+          </div>
+          <div class="text">Hallo und danke für dein Interesse an der <strong>Media</strong>-Bewerbung!<br><br>Um deine Bewerbung weiter bearbeiten zu können, benötige ich noch einige Informationen von dir:<br><br>1. Auf welchen <strong>Social-Media-Plattformen</strong> bist du aktiv?<br>2. Wie viele <strong>Follower</strong> hast du auf diesen Plattformen?<br>3. Welche Art von <strong>Media-Content</strong> erstellst du (z. B. Fotos, Videos, Grafiken)?<br>4. Hast du Beispiele deiner <strong>Arbeit</strong>, die du teilen kannst?<br>5. Wie oft <strong>postest</strong> du Inhalte auf diesen Plattformen?<br><br>Sobald ich diese Informationen habe, kann ich deine Bewerbung an das Team weiterleiten. Vielen Dank!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/2.png" alt="aberdu_" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">aberdu_</span>
+            
+            <span class="timestamp">25.03.2026, 18:53</span>
+          </div>
+          <div class="text">also bin auf twitch und tiktok unterwegs auf twitch habe ich nur 15 aber auf tiktok 1400 ich kann live gehen auf twitch und so weiter kann auch videos natürlich machen also am tag kann ich 2sunden live gehen und jeden tag 1 video hochladen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:53</span>
+          </div>
+          <div class="text">Vielen Dank für die Informationen!<br><br>Hier eine kurze Zusammenfassung deiner Bewerbung:<br><br>- <strong>Plattformen</strong>: Twitch und TikTok<br>- <strong>Follower</strong>: 15 auf Twitch, 1400 auf TikTok<br>- <strong>Content</strong>: Live-Streaming auf Twitch und Videos auf TikTok<br>- <strong>Aktivität</strong>: Mindestens 2 Stunden live pro Tag auf Twitch und 1 Video pro Tag auf TikTok<br><br>Bitte gib mir noch ein kurzes Beispiel für deine <strong>Arbeit</strong> (z. B. ein Link zu einem Video oder einem Stream) oder beschreibe, welche Art von Videos du auf TikTok machst.<br><br>Sobald ich diese Information habe, kannst du auf den Button klicken, um die Bewerbung an das Team weiterzuleiten. Vielen Dank!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/2.png" alt="aberdu_" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">aberdu_</span>
+            
+            <span class="timestamp">25.03.2026, 18:54</span>
+          </div>
+          <div class="text">also ich werde halt so ein video machen wo ich über den server erkläre und so</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:54</span>
+          </div>
+          <div class="text">Danke für die Information!<br><br>Zusammenfassung deiner Bewerbung:<br><br>- <strong>Plattformen</strong>: Twitch und TikTok<br>- <strong>Follower</strong>: 15 auf Twitch, 1400 auf TikTok<br>- <strong>Content</strong>: Live-Streaming auf Twitch, Videos auf TikTok (z. B. Erklärvideo über den Server)<br>- <strong>Aktivität</strong>: Mindestens 2 Stunden live pro Tag auf Twitch und 1 Video pro Tag auf TikTok<br><br>Bitte klicke auf den Button <strong>An Support senden</strong>, um deine Bewerbung an das Team weiterzuleiten. Der Button befindet sich oben im Ticket bei der ersten Bot-Nachricht. <br><br>Vielen Dank für dein Interesse und deine Bewerbung!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:54</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:54</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Bewerbung  <br>Kategorie: Media Bewerbung  <br><br>- <strong>Plattformen</strong>: Twitch und TikTok  <br>- <strong>Follower</strong>: 15 auf Twitch, 1400 auf TikTok  <br>- <strong>Content</strong>: Live-Streaming auf Twitch, Videos auf TikTok (z. B. Erklärvideo über den Server)  <br>- <strong>Aktivität</strong>: Mindestens 2 Stunden live pro Tag auf Twitch und 1 Video pro Tag auf TikTok  <br><br>Bitte klicke auf den Button <strong>An Support senden</strong>, um deine Bewerbung an das Team weiterzuleiten. Vielen Dank für dein Interesse und deine Bewerbung!</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 19:42</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 19:42</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@697366329073860669&gt; hat deine Bewerbung übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">25.03.2026, 19:46</span>
+          </div>
+          <div class="text">Hey &lt;@1278794963710246966&gt; <br><br>Hättest du einen Link von deinem tik Tok Kanal ? <br>Wie alt bist du? <br>Seit wann spielst du auf dem Server ? <br><br><br>Liebe Grüße <br>Angi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/2.png" alt="aberdu_" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">aberdu_</span>
+            
+            <span class="timestamp">25.03.2026, 19:48</span>
+          </div>
+          <div class="text">https://www.tiktok.com/@random_typ1607?is_from_webapp=1&amp;sender_device=pc</div>
+          
+          
+          <div class="embed" style="border-left-color: #5865f2">
+            <div class="embed-title">່ on TikTok</div>
+            <div class="embed-description">@random_typ1607 1407 Followers, 3448 Following, 1542 Likes - Watch awesome short videos created by ່</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/2.png" alt="aberdu_" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">aberdu_</span>
+            
+            <span class="timestamp">25.03.2026, 19:48</span>
+          </div>
+          <div class="text">bin 14</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/2.png" alt="aberdu_" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">aberdu_</span>
+            
+            <span class="timestamp">25.03.2026, 19:49</span>
+          </div>
+          <div class="text">und spiele halt seid heute aber möchte richtig angfangen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/2.png" alt="aberdu_" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">aberdu_</span>
+            
+            <span class="timestamp">25.03.2026, 19:49</span>
+          </div>
+          <div class="text">würde gleich ein video machen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 13:46</span>
+          </div>
+          <div class="text">Ich rede mit ben darüber bitte hab noch etwas Geduld</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/2.png" alt="aberdu_" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">aberdu_</span>
+            
+            <span class="timestamp">26.03.2026, 13:49</span>
+          </div>
+          <div class="text">Jo</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 16:15</span>
+          </div>
+          <div class="text">Hey &lt;@1278794963710246966&gt; <br><br>Wir würden dich bitten erstmal auf dem Server etwas zu spielen und dich dann nochmal zu bewerben. <br><br>Liebe Grüße <br>Angi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/2.png" alt="aberdu_" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">aberdu_</span>
+            
+            <span class="timestamp">26.03.2026, 16:26</span>
+          </div>
+          <div class="text">Ok</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 26.03.2026, 16:26</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

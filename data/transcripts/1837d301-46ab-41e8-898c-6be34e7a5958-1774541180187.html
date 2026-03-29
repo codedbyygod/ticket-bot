@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #127</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #127</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Nicky</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1485683386361319455</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>25.03.2026, 18:23</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Bewerbung  <br>Kategorie: Helfer Bewerbung  <br><br>- <strong>Name:</strong> Nick  <br>- <strong>Alter:</strong> 15 Jahre und halb  <br>- <strong>Motivation:</strong> Freude daran, anderen zu helfen und eine positive Atmosphäre zu schaffen.  <br>- <strong>Verfügbarkeit:</strong> Spielt fast immer Minecraft, insbesondere am Wochenende.  <br>- <strong>Konfliktlösung:</strong> Würde mit den Spielern einzeln reden, um Lösungen zu finden.  <br>- <strong>Erfahrungen:</strong> Gute Erfahrungen im respektvollen Umgang mit Spielern.  <br><br>Nick hat einen neuen Account, da sein vorheriger gehackt wurde. Er ist zuverlässig und möchte als Supporter oder Helfer aktiv werden.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:23</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:23</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #127 - Helfer Bewerbung 🤝<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1485683386361319455&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/5.png" alt="nicky090398" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nicky090398</span>
+            
+            <span class="timestamp">25.03.2026, 18:25</span>
+          </div>
+          <div class="text">Ich bin nick 15 ein halb und möchte gern supporter oder helfer werden <br>ich mag es anderen eine freunde zumachen bun zuverlässig und spiele fast immer minecraft am wochen ende gibt es immer streams aber ich habe einen neuen Account weil mein andere gehackt wurde Mfg nick</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:25</span>
+          </div>
+          <div class="text">Hallo Nick,<br><br>vielen Dank für deine Bewerbung als Helfer. Es freut mich, dass du anderen eine Freude machen möchtest. Damit ich deine Bewerbung weiterleiten kann, benötige ich noch einige Informationen:<br><br>1. <strong>Warum möchtest du Helfer werden?</strong><br>2. <strong>Welche Erfahrungen hast du bereits im Umgang mit Spielern oder in ähnlichen Positionen?</strong><br>3. <strong>Wie viel Zeit kannst du wöchentlich investieren?</strong><br>4. <strong>Wie würdest du mit Konflikten zwischen Spielern umgehen?</strong><br><br>Bitte beantworte diese Fragen, damit ich alle nötigen Informationen für das Team sammeln kann.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/5.png" alt="nicky090398" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nicky090398</span>
+            
+            <span class="timestamp">25.03.2026, 18:26</span>
+          </div>
+          <div class="text">Ich bin nick 15 ein halb und möchte gern supporter oder helfer werden <br>ich mag es anderen eine freunde zumachen bun zuverlässig und spiele fast immer minecraft am wochen ende gibt es immer streams aber ich habe einen neuen Account weil mein andere gehackt wurde ich würde zuerst mit die spieler einzeln reden und eine Lösung finden</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:26</span>
+          </div>
+          <div class="text">Vielen Dank für die zusätzlichen Informationen, Nick.<br><br>Hier ist eine kurze Zusammenfassung deiner Bewerbung:<br><br>- <strong>Name:</strong> Nick<br>- <strong>Alter:</strong> 15 Jahre und halb<br>- <strong>Motivation:</strong> Freude daran, anderen zu helfen und eine positive Atmosphäre zu schaffen.<br>- <strong>Verfügbarkeit:</strong> Spielt fast immer Minecraft, insbesondere am Wochenende.<br>- <strong>Konfliktlösung:</strong> Würdest mit den Spielern einzeln reden, um Lösungen zu finden.<br><br>Ich benötige jedoch noch eine Information:<br><br>- <strong>Hast du bereits Erfahrungen im Umgang mit Spielern oder in ähnlichen Positionen?</strong><br><br>Bitte teile mir dies mit, damit ich die Bewerbung komplett an das Team weiterleiten kann.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/5.png" alt="nicky090398" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nicky090398</span>
+            
+            <span class="timestamp">25.03.2026, 18:28</span>
+          </div>
+          <div class="text">ja habe ich sehr gute spieler gehen immer Respektvoll mit einenander um</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:28</span>
+          </div>
+          <div class="text">Vielen Dank, Nick. Hier ist die vollständige Zusammenfassung deiner Bewerbung:<br><br>- <strong>Name:</strong> Nick<br>- <strong>Alter:</strong> 15 Jahre und halb<br>- <strong>Motivation:</strong> Freude daran, anderen zu helfen und eine positive Atmosphäre zu schaffen.<br>- <strong>Verfügbarkeit:</strong> Spielt fast immer Minecraft, insbesondere am Wochenende.<br>- <strong>Konfliktlösung:</strong> Würdest mit den Spielern einzeln reden, um Lösungen zu finden.<br>- <strong>Erfahrungen:</strong> Gute Erfahrungen im respektvollen Umgang mit Spielern.<br><br>Bitte klicke nun auf den Button <strong>An Support senden</strong>, um deine Bewerbung an das Team weiterzuleiten. <br><br>Dieser Button befindet sich oben bei der ersten Bot-Nachricht. <br><br>Wenn du Fragen zum Button hast, lass es mich wissen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:28</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 18:28</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Bewerbung  <br>Kategorie: Helfer Bewerbung  <br><br>- <strong>Name:</strong> Nick  <br>- <strong>Alter:</strong> 15 Jahre und halb  <br>- <strong>Motivation:</strong> Freude daran, anderen zu helfen und eine positive Atmosphäre zu schaffen.  <br>- <strong>Verfügbarkeit:</strong> Spielt fast immer Minecraft, insbesondere am Wochenende.  <br>- <strong>Konfliktlösung:</strong> Würde mit den Spielern einzeln reden, um Lösungen zu finden.  <br>- <strong>Erfahrungen:</strong> Gute Erfahrungen im respektvollen Umgang mit Spielern.  <br><br>Nick hat einen neuen Account, da sein vorheriger gehackt wurde. Er ist zuverlässig und möchte als Supporter oder Helfer aktiv werden.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 19:42</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 19:42</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@697366329073860669&gt; hat deine Bewerbung übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">25.03.2026, 19:45</span>
+          </div>
+          <div class="text">Hey &lt;@1485683386361319455&gt; <br><br>Die Bewerbungsphase ist derzeit geschlossen, deswegen wird deine Bewerbung <strong>abgelehnt</strong> <br><br>Liebe Grüße, <br>Angi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/5.png" alt="nicky090398" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nicky090398</span>
+            
+            <span class="timestamp">26.03.2026, 05:48</span>
+          </div>
+          <div class="text">Der owner sagte es wird angenommen wen es eine gute bewerbung ist</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 07:43</span>
+          </div>
+          <div class="text">Seit wann spielst du auf dem Server ?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/5.png" alt="nicky090398" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nicky090398</span>
+            
+            <span class="timestamp">26.03.2026, 12:40</span>
+          </div>
+          <div class="text">seit 50 st auf meinem alten account wurdr leider gehackt</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 26.03.2026, 16:06</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

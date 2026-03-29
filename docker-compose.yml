@@ -1,0 +1,38 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: ticketbot-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - ticketbot-network
+    environment:
+      - MONGO_INITDB_DATABASE=supreme_ticket_bot
+
+  bot:
+    build: .
+    container_name: ticketbot-bot
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data/transcripts:/app/data/transcripts
+      - ./public/images:/app/public/images
+    networks:
+      - ticketbot-network
+    env_file:
+      - .env
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/supreme_ticket_bot
+      - TRANSCRIPT_HTTP_PORT=8080
+      - TRANSCRIPT_PUBLIC_BASE=${TRANSCRIPT_PUBLIC_BASE:-https://transcript.beeblocks.net}
+
+volumes:
+  mongo_data:
+
+networks:
+  ticketbot-network:
+    driver: bridge

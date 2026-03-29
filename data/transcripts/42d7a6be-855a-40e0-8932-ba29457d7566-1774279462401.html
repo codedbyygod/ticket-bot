@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #112</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #112</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Paddy_Teufel183_Gamer</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1141088375307247636</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>21.03.2026, 18:51</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br>- <strong>Minecraft-Name</strong>: Teufel183  <br>- <strong>Rang</strong>: Champ Rang  <br>- <strong>Zeitpunkt</strong>: Zwischen 16:30 und 16:45  <br>- <strong>Bestätigung</strong>: Keine Bestätigung erhalten, es gab einen Absturz.  <br><br>Der Nutzer hat den <strong>Champ Rang</strong> über die Webseite gekauft, jedoch nicht erhalten. Es gab technische Probleme, die zu einem Absturz führten.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 18:51</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 18:51</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #112 - Fehler melden 🐛<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1141088375307247636&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 18:55</span>
+          </div>
+          <div class="text">Hallo Ich habe mir heute einen rang gekauft Über die web Seite und irgendwie  hab ich denn rang nicht bekommen  diesen rang denn ich nicht bekommen hat  Champ rang</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 18:56</span>
+          </div>
+          <div class="text">Vielen Dank für deine Nachricht. Ich verstehe, dass du den <strong>Champ Rang</strong> nach dem Kauf über die Webseite nicht erhalten hast. Um dir besser helfen zu können, benötige ich bitte folgende Informationen:<br><br>1. Deinen <strong>Minecraft-Namen</strong>.<br>2. Den <strong>Zeitpunkt</strong>, an dem du den Rang gekauft hast (z. B. heute vor 2 Stunden).<br>3. Hast du eine <strong>Bestätigung</strong> des Kaufs erhalten (z. B. eine E-Mail)?<br><br>Bitte teile mir diese Informationen mit, damit ich dein Anliegen weiterleiten kann.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 18:58</span>
+          </div>
+          <div class="text">Mein Minecraft Name ist Teufel183 und dem Zeitpunkt ist 16:30 - 16:45  da hab ich mir dem rang versucht zur holen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 18:58</span>
+          </div>
+          <div class="text">Vielen Dank für die Informationen, Teufel183. <br><br>Zusammenfassung:<br>- <strong>Minecraft-Name</strong>: Teufel183<br>- <strong>Rang</strong>: Champ Rang<br>- <strong>Zeitpunkt</strong>: Zwischen 16:30 und 16:45<br><br>Ich benötige noch eine letzte Information: Hast du eine <strong>Bestätigung</strong> des Kaufs erhalten (z. B. eine E-Mail)?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 19:00</span>
+          </div>
+          <div class="text">ne das hab ich nicht erhalten es hat so gebagt und da nach ist das abgestützt</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 19:00</span>
+          </div>
+          <div class="text">Danke für die schnelle Rückmeldung. Zusammenfassend:<br><br>- <strong>Minecraft-Name</strong>: Teufel183<br>- <strong>Rang</strong>: Champ Rang<br>- <strong>Zeitpunkt</strong>: Zwischen 16:30 und 16:45<br>- <strong>Bestätigung</strong>: Keine Bestätigung erhalten, es gab einen Absturz.<br><br>Ich werde diese Informationen jetzt an das Team weiterleiten. Bitte klicke oben im Ticket auf den Button <strong>An Support senden</strong>, um die Übergabe abzuschließen. <br><br>Der Button sorgt dafür, dass dein Anliegen automatisch ans Team weitergeleitet wird.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 19:00</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 19:00</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br>- <strong>Minecraft-Name</strong>: Teufel183  <br>- <strong>Rang</strong>: Champ Rang  <br>- <strong>Zeitpunkt</strong>: Zwischen 16:30 und 16:45  <br>- <strong>Bestätigung</strong>: Keine Bestätigung erhalten, es gab einen Absturz.  <br><br>Der Nutzer hat den <strong>Champ Rang</strong> über die Webseite gekauft, jedoch nicht erhalten. Es gab technische Probleme, die zu einem Absturz führten.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 19:15</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 19:15</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@697366329073860669&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 19:16</span>
+          </div>
+          <div class="text">Hey &lt;@1141088375307247636&gt; <br><br>Hast du eine Bestätigungsemail erhalten, dass du den Rang gekkauft hast?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 19:48</span>
+          </div>
+          <div class="text">Ich hab keine Bestätigungsemail nd erhalten hä irgendwas stimmt hier nd 🙁</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 19:49</span>
+          </div>
+          <div class="text">Wurde denn das Geld abgebucht ? Hast du eine TBX Code erhalten? Den erhältst du automatisch sobald der Kauf bestätigt wurde</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 19:50</span>
+          </div>
+          <div class="text">Ohne die beiden Sachen hast du den Rang nicht gekauft bzw es ging durch den Absturz nicht.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 19:59</span>
+          </div>
+          <div class="text">die 80 Euro sind abgebucht und in dem moment ist das abgestützt</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.03.2026, 20:00</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 20:00</span>
+          </div>
+          <div class="text">Ben wird sich das ganze einmal anschauen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 20:05</span>
+          </div>
+          <div class="text">Okay weil das ist richtig schade den 🙁</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 20:06</span>
+          </div>
+          <div class="text">Falls der Kauf durch ging und Ben es erhalten hat bekommst du deinen Rang</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 20:06</span>
+          </div>
+          <div class="text">Könntest du einmal ein Bild senden, dass das Geld bei dir abgebucht wurde?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 20:06</span>
+          </div>
+          <div class="text">wie soll ich das bild senden?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 20:07</span>
+          </div>
+          <div class="text">Hier ins Ticket</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 20:07</span>
+          </div>
+          <div class="text">wo siht man es?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 20:07</span>
+          </div>
+          <div class="text">Womit hast du bezahlt ?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 20:08</span>
+          </div>
+          <div class="text">mit Gutschein</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.03.2026, 20:08</span>
+          </div>
+          <div class="text">Hey &lt;@1141088375307247636&gt;, es tut mir leid das du diese Erfahrung machen solltest aber es ist bei uns leider kein Geld angekommen.<br><br>Alle Zahlungen werden über unseren lizenzierten zwischen Händler Tebex abgewickelt. Normalerweise gibt es da keine Probleme, also überprüfe nochmals ob das Geld dir wirklich abgebucht wurde 👍<br><br>Meistens wurde das Geld zurückgeschickt oder garnicht erst abgezogen 😅</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.03.2026, 20:09</span>
+          </div>
+          <div class="text">Gutschein?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 20:10</span>
+          </div>
+          <div class="text">ja mit Gutschein hatte ich es gemacht hä 🙁</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.03.2026, 20:10</span>
+          </div>
+          <div class="text">Meinst du zufällig PaySafeCard?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 20:12</span>
+          </div>
+          <div class="text">ach kp das is für mich ein schock das es nicht klappt das ich es nd bekomm hab 😕 😟</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.03.2026, 20:12</span>
+          </div>
+          <div class="text">Existiert irgendein Nachweis dafür das du den Champion Rang erworben hast? Egal ob Mail, Kontoabbuchung oder ein Screenshot?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.03.2026, 20:13</span>
+          </div>
+          <div class="text">Lieber Teufel183,<br>Du musst etwas konkreter werden wenn wir dir so gut wie möglich helfen sollen 🙏</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 20:14</span>
+          </div>
+          <div class="text">ne leider nicht das is auch das problem</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.03.2026, 20:15</span>
+          </div>
+          <div class="text">Okay Teufel183, <br>Dan wird es sehr schwierig dir zu helfen wenn wir weder wissen mit was du bezahlt hast, noch eine Bestätigung oder sonstige Beweise für den Kauf haben</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.03.2026, 20:16</span>
+          </div>
+          <div class="text">Woher hast du den deinen „Gutschein“ und was ist das für ein Gutschein? Ein BeeBlocks Gutschein?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 20:17</span>
+          </div>
+          <div class="text">Eine pay pack karte von meiner Mutter ich war noch mal fragen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.03.2026, 20:20</span>
+          </div>
+          <div class="text">Okay Teufel ohne dir einen Vorwurf machen zu wollen,  weisen wir in solchen fällen, kurz darauf hin das der Versuch, sich durch falsche Angaben (z. B. „Zahlung erfolgt“ oder „Produkt nicht erhalten“) unberechtigte Vorteile zu verschaffen, kann als Betrug gemäß § 263 StGB gewertet werden. Solche Fälle werden geprüft und können entsprechende rechtliche Konsequenzen haben.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.03.2026, 20:21</span>
+          </div>
+          <div class="text">Falls du irgendwie zeigen kannst das die Transaktion stattgefunden hat helfe ich dir gerne weiter 👍</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 20:23</span>
+          </div>
+          <div class="text">Ach ich kann nicht mehr ich bin am boden zerstört</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.03.2026, 20:26</span>
+          </div>
+          <div class="text">Das tut mir wirklich leid aber ich hoffe du verstehst das wir ganz ohne einen Nachweis dir nicht helfen können 👍</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1141088375307247636/c14b392f6a556e65239a4f68a64a1244.webp?size=64" alt="patrick05481" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">patrick05481</span>
+            
+            <span class="timestamp">21.03.2026, 20:29</span>
+          </div>
+          <div class="text">Okay dann können wir den ticket schlißen das ich es vergessen tuhe das  wäre gut 🙁</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 23.03.2026, 15:24</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

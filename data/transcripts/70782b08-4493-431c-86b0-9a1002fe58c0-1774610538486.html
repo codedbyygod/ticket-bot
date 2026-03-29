@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #131</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #131</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>26.03.2026, 16:24</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>TTV_NitsujHD</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1431492488173981789</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br>Anliegen: Der Nutzer möchte Informationen darüber, wie er ein <strong>Plot</strong> vergrößern kann, auf dem bereits ein anderer Spieler gebaut hat.  <br><br>Details:  <br>- Der Nutzer ist der <strong>Eigentümer</strong> des Plots.  <br>- Es könnte ein <strong>Bauverbot</strong> des Servers gelten, wenn ein anderer Spieler bereits auf dem Plot aktiv ist.  <br><br>Empfehlung: Der Nutzer sollte die <strong>Server-Regeln</strong> und -Mechaniken bezüglich der Plot-Erweiterung im Server-Info-Bereich nachlesen oder sich an einen <strong>Moderator</strong> wenden.  <br><br>Zusätzliche Anfrage: Der Nutzer wurde gefragt, ob er die Anfrage an das Team weiterleiten möchte und ob er seinen <strong>Minecraft-Namen</strong> sowie eine kurze Zusammenfassung seiner Anfrage bereitstellen kann.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 16:24</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 16:24</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #131 - Allgemeiner Support ❓<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@697366329073860669&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 16:24</span>
+          </div>
+          <div class="text">Dies ist ein TestTicket für die Helfer</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 16:25</span>
+          </div>
+          <div class="text">Wie kann ich ein Plot größer machen wenn ein anderer Spieler schon drauf gebaut hat</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 16:26</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 16:26</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br>Anliegen: Der Nutzer möchte Informationen darüber, wie er ein <strong>Plot</strong> vergrößern kann, auf dem bereits ein anderer Spieler gebaut hat.  <br><br>Details:  <br>- Der Nutzer ist der <strong>Eigentümer</strong> des Plots.  <br>- Es könnte ein <strong>Bauverbot</strong> des Servers gelten, wenn ein anderer Spieler bereits auf dem Plot aktiv ist.  <br><br>Empfehlung: Der Nutzer sollte die <strong>Server-Regeln</strong> und -Mechaniken bezüglich der Plot-Erweiterung im Server-Info-Bereich nachlesen oder sich an einen <strong>Moderator</strong> wenden.  <br><br>Zusätzliche Anfrage: Der Nutzer wurde gefragt, ob er die Anfrage an das Team weiterleiten möchte und ob er seinen <strong>Minecraft-Namen</strong> sowie eine kurze Zusammenfassung seiner Anfrage bereitstellen kann.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 16:29</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 16:29</span>
+          </div>
+          <div class="text">&lt;@349205714029379596&gt;</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 16:37</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 16:37</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@1431492488173981789&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/349205714029379596/25f50ee72c96c7b334d91f4e8d8e82ff.webp?size=64" alt="meistereddi" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">meistereddi</span>
+            
+            <span class="timestamp">26.03.2026, 16:52</span>
+          </div>
+          <div class="text">Hallo &lt;@697366329073860669&gt;  👋<br><br>vielen Dank für dein Ticket!<br><br>Wenn du ein Plot übernehmen möchtest, auf dem bereits ein anderer Spieler gebaut hat, kann dieses nach 30 Tagen Inaktivität des Besitzers von einem Teammitglied freigegeben werden.<br>Ist das Grundstück hingegen leer, gilt eine Frist von 14 Tagen Inaktivität.<br><br>Damit ich das für dich prüfen kann, sag mir bitte:<br><br>deinen Ingame-Namen<br>welches Plot du übernehmen möchtest (am besten mit den Nachbarn oder Koordinaten)<br><br>Dann schaue ich nach, ob der Spieler noch aktiv ist und ob eine Freigabe möglich ist 😊</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 16:53</span>
+          </div>
+          <div class="text">Danke für die Antwort, <br>Mein IGN ist Xng3lxnx und das Plot ist von IchBinSebii direkt gerade aus wenn man mein Plot besucht</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/349205714029379596/25f50ee72c96c7b334d91f4e8d8e82ff.webp?size=64" alt="meistereddi" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">meistereddi</span>
+            
+            <span class="timestamp">26.03.2026, 17:00</span>
+          </div>
+          <div class="text">&lt;@697366329073860669&gt; <br><br>ich habe mir das Plot angeschaut. Der Besitzer war zuletzt vor 12 Tagen online und hat dort bereits etwas gebaut.<br><br>Da für bebaute Grundstücke eine Inaktivität von 30 Tagen erforderlich ist, kann das Plot aktuell noch nicht freigegeben werden.<br><br>Du kannst dich aber gerne erneut melden, sobald die 30 Tage erreicht sind, dann prüfen wir das nochmal für dich 😊<br><br>Hast du sonst noch weitere Fragen? Falls nicht, würde ich das Support-Ticket vorerst schließen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 17:03</span>
+          </div>
+          <div class="text">Kann ich dann mein Plot verschieben lassen an einer anderen Stelle ?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/349205714029379596/25f50ee72c96c7b334d91f4e8d8e82ff.webp?size=64" alt="meistereddi" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">meistereddi</span>
+            
+            <span class="timestamp">26.03.2026, 19:28</span>
+          </div>
+          <div class="text">Hallo &lt;@697366329073860669&gt;  <br><br>Aktuell bieten wir es leider nicht an, Plots auf eine andere Stelle zu verschieben.<br><br>Du kannst dir aber gerne ein neues Plot an einer freien Stelle sichern.<br><br>Hast du noch weitere fragen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 19:56</span>
+          </div>
+          <div class="text">Aber man sagte mir es geht, wieso macht ihr das nicht ? &lt;@349205714029379596&gt;</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/349205714029379596/25f50ee72c96c7b334d91f4e8d8e82ff.webp?size=64" alt="meistereddi" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">meistereddi</span>
+            
+            <span class="timestamp">26.03.2026, 20:06</span>
+          </div>
+          <div class="text">Hallo &lt;@697366329073860669&gt; <br><br>ich verstehe, dass dir das so gesagt wurde. Aktuell ist es jedoch so, dass wir das Verschieben von Plots nicht anbieten.<br><br>Möglicherweise gab es hier ein Missverständnis oder die Information ist veraltet.<br><br>Du kannst dir aber jederzeit ein neues, freies Plot sichern. Falls sich daran etwas ändern sollte, geben wir das natürlich bekannt<br><br>Wir bitten hier um dein Verständnis.<br><br>Hast du noch weitere Fragen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:08</span>
+          </div>
+          <div class="text">Wenn ich jemanden Trust gebe und der mich beklaut Krieg ich die Sachen dann wieder ?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:15</span>
+          </div>
+          <div class="text">&lt;@349205714029379596&gt;</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/349205714029379596/25f50ee72c96c7b334d91f4e8d8e82ff.webp?size=64" alt="meistereddi" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">meistereddi</span>
+            
+            <span class="timestamp">26.03.2026, 20:23</span>
+          </div>
+          <div class="text">Hallo &lt;@697366329073860669&gt; <br><br>wenn du einem Spieler Trust gibst, handelst du dabei auf eigene Verantwortung.<br><br>Sollte dich dieser Spieler bestehlen, können wir die Items leider nicht erstatten, da du ihm selbst Zugriff auf dein Plot gegeben hast.<br><br>Bitte überlege dir daher gut, wem du Trust gibst <br><br>Hast du noch weitere Fragen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:26</span>
+          </div>
+          <div class="text">Mir fehlt seit dem restart meine picke aus dem battlepass und meine Gladius Rüstung ist verbuggt</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:33</span>
+          </div>
+          <div class="text">&lt;@349205714029379596&gt;</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:33</span>
+          </div>
+          <div class="text">Bitte um Antwort ich brauche die zurück</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:33</span>
+          </div>
+          <div class="text"><strong>Screenshot</strong> von der picke</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:34</span>
+          </div>
+          <div class="text"><strong>Screenshot</strong> dass sie danach nicht mehr da ist und die Rüstung verbuggt ist</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:34</span>
+          </div>
+          <div class="text">(Denk dir da bitte jetzt den Beweis)</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/349205714029379596/25f50ee72c96c7b334d91f4e8d8e82ff.webp?size=64" alt="meistereddi" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">meistereddi</span>
+            
+            <span class="timestamp">26.03.2026, 20:47</span>
+          </div>
+          <div class="text">Hallo &lt;@697366329073860669&gt; <br><br>vielen Dank für deine Meldung und die Screenshots!<br><br>Das Problem mit der Gladius-Rüstung ist bereits bekannt, und wir arbeiten aktuell an einem Fix.<br><br>Da du nachweisen konntest, dass du die Spitzhacke aus dem Battlepass hattest, bekommst du diese selbstverständlich zurück. Ein Teammitglied wird dir die Spitzhacke zeitnah in eine Kiste auf deinem ersten Plot legen.<br><br>Falls das alles war würde ich das Ticket jetzt schließen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:47</span>
+          </div>
+          <div class="text">Erwischt!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:47</span>
+          </div>
+          <div class="text">Endlich 😂</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:49</span>
+          </div>
+          <div class="text">Ohne einen festen Beweis (Clip) wird die Spitzhacke nicht erstattet weil es sein kann, dass ich diese in eine Truhe gelegt habe oder vergeben habe.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:49</span>
+          </div>
+          <div class="text">Außer mehrere Spieler melden diesen bug, dann wird das gemeldet und der bug wird überprüft</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/349205714029379596/25f50ee72c96c7b334d91f4e8d8e82ff.webp?size=64" alt="meistereddi" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">meistereddi</span>
+            
+            <span class="timestamp">26.03.2026, 20:50</span>
+          </div>
+          <div class="text">https://tenor.com/view/keine-beweise-gibts-keine-beweise-gibt-keine-beweise-gif-3957790026470198705</div>
+          
+          
+          <div class="embed" style="border-left-color: #5865f2">
+            
+            
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:59</span>
+          </div>
+          <div class="text">😂</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 27.03.2026, 11:22</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

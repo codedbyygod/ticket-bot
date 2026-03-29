@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #16</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #16</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>SkyTigerTV</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 750718563651944518</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>16.02.2026, 16:24</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>bxn</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 536220784385851392</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Problembeschreibung</strong>  <br>Anfrage von Léon, Serverowner von Plotropolis.DE, bezüglich einer möglichen <strong>Fusion oder engeren Zusammenarbeit</strong>.<br><br><strong>Wichtige Details</strong>  <br>- Servername: <strong>Plotropolis</strong>  <br>- Fokus auf <strong>langfristige Qualität</strong>, <strong>faire Wirtschaft</strong> und <strong>starke Community</strong>  <br>- Konzept: klassisches <strong>CityBuild</strong> mit <strong>eigenen Plots</strong>, <strong>Shopsystem</strong>, <strong>Jobs</strong>, <strong>Rängen</strong>, <strong>Kristall-Währung</strong>  <br>- <strong>Java &amp; Bedrock kompatibel</strong>  <br>- Offizieller Release: <strong>20.02.2026 um 18:00 Uhr</strong>  <br>- Investitionen in <strong>Community-Management</strong>, <strong>Discord-Strukturen</strong>, <strong>Supportsysteme</strong>  <br><br><strong>Beweise</strong>  <br>- Keine vorhanden  <br><br><strong>Offene Fragen</strong>  <br>- Möchte Léon, dass die Anfrage direkt an das Team weitergeleitet wird?  <br>- Gibt es spezifische Punkte, die in der Zusammenarbeit betont werden sollen?  <br><br><strong>Nächster Schritt</strong>  <br>- Nutzer soll auf <strong>An Support senden</strong> klicken.  <br>- Falls Buttons nicht sichtbar: Hinweis „Buttons nicht sichtbar&quot;.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">16.02.2026, 16:24</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">16.02.2026, 16:24</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #16 - Allgemeiner Support ❓<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@750718563651944518&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/750718563651944518/6b134388a7942e973b13e960d84af27d.webp?size=64" alt="skytigertv" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">skytigertv</span>
+            
+            <span class="timestamp">16.02.2026, 16:24</span>
+          </div>
+          <div class="text">Hey mein Name ist Léon und Serverowner von Plotropolis.DE<br><br>wir bauen aktuell den Minecraft CityBuild-Server <strong>Plotropolis</strong> auf – ein modernes Projekt mit Fokus auf langfristige Qualität, einer fairen Wirtschaft und einer starken Community. Plotropolis soll Spielern eine Umgebung bieten, in der Kreativität, Spielspaß und ein durchdachtes System im Vordergrund stehen.<br><br>Unser Konzept basiert auf klassischem CityBuild mit eigenen Plots, Shopsystem, Jobs, Rängen, Kristall-Währung sowie zahlreichen Komfortfunktionen. Dabei legen wir großen Wert auf Performance, Stabilität und eine saubere technische Umsetzung. Der Server ist <strong>Java &amp; Bedrock kompatibel</strong>, sodass Spieler unabhängig von ihrer Version gemeinsam spielen können.<br><br>Der offizielle Release von Plotropolis ist am <strong>20.02.2026 um 18:00 Uhr</strong>. Wir stehen also kurz vor dem Start und haben bereits viel Zeit und Struktur in das Projekt investiert – sowohl technisch als auch organisatorisch.<br><br>Neben dem Serveraufbau investieren wir viel in Community-Management, Discord-Strukturen, Supportsysteme und zukünftige Erweiterungen. Unser Ziel ist es, ein nachhaltiges Projekt zu erschaffen, das nicht nur kurzfristig besteht, sondern sich langfristig etabliert und weiterentwickelt.<br><br>Da wir offen für Wachstum und neue Möglichkeiten sind, möchten wir anfragen, ob bei euch grundsätzlich Interesse an einer <strong>Fusion oder engeren Zusammenarbeit</strong> besteht. Eine mögliche Fusion sehen wir als Chance, Ressourcen, Know-how und Communities zu bündeln, um gemeinsam etwas Größeres und Stabileres aufzubauen.<br><br>Uns ist wichtig, dass eine Zusammenarbeit auf Augenhöhe stattfindet und beide Seiten davon profitieren. Gerne können wir uns unverbindlich austauschen und prüfen, ob unsere Vorstellungen und Ziele zusammenpassen.<br><br>Falls Interesse besteht, melde schreib mir gerne 😄<br><br>Liebe Grüße<br>Léon | SkyTigerTV</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">16.02.2026, 16:24</span>
+          </div>
+          <div class="text">Hallo Léon,<br><br>vielen Dank für deine Nachricht und dein Interesse an einer möglichen <strong>Fusion oder engeren Zusammenarbeit</strong>. Es klingt nach einem spannenden Projekt, das du mit <strong>Plotropolis</strong> aufbaust.<br><br>Um dein Anliegen angemessen weiterzuleiten, benötige ich einige zusätzliche Informationen:<br><br>1. Möchtest du, dass ich deine Anfrage direkt an das Team weitergebe?<br>2. Gibt es bestimmte Punkte oder Fragen, die du in der Zusammenarbeit besonders betonen möchtest?<br><br>Bitte antworte mir, damit ich alles richtig zusammenfassen kann.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">16.02.2026, 16:25</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">16.02.2026, 16:25</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Problembeschreibung</strong>  <br>Anfrage von Léon, Serverowner von Plotropolis.DE, bezüglich einer möglichen <strong>Fusion oder engeren Zusammenarbeit</strong>.<br><br><strong>Wichtige Details</strong>  <br>- Servername: <strong>Plotropolis</strong>  <br>- Fokus auf <strong>langfristige Qualität</strong>, <strong>faire Wirtschaft</strong> und <strong>starke Community</strong>  <br>- Konzept: klassisches <strong>CityBuild</strong> mit <strong>eigenen Plots</strong>, <strong>Shopsystem</strong>, <strong>Jobs</strong>, <strong>Rängen</strong>, <strong>Kristall-Währung</strong>  <br>- <strong>Java &amp; Bedrock kompatibel</strong>  <br>- Offizieller Release: <strong>20.02.2026 um 18:00 Uhr</strong>  <br>- Investitionen in <strong>Community-Management</strong>, <strong>Discord-Strukturen</strong>, <strong>Supportsysteme</strong>  <br><br><strong>Beweise</strong>  <br>- Keine vorhanden  <br><br><strong>Offene Fragen</strong>  <br>- Möchte Léon, dass die Anfrage direkt an das Team weitergeleitet wird?  <br>- Gibt es spezifische Punkte, die in der Zusammenarbeit betont werden sollen?  <br><br><strong>Nächster Schritt</strong>  <br>- Nutzer soll auf <strong>An Support senden</strong> klicken.  <br>- Falls Buttons nicht sichtbar: Hinweis „Buttons nicht sichtbar&quot;.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">16.02.2026, 16:29</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">16.02.2026, 16:29</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@536220784385851392&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">16.02.2026, 16:30</span>
+          </div>
+          <div class="text">Vielen Dank für die Anfrage &lt;@750718563651944518&gt;, Aber es besteht kein Interesse an einer Fusion! Ich wünsche dir noch viel Erfolg bei deinem Projekt 👍</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">16.02.2026, 16:31</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">Schließung angefordert ⏰</div>
+            <div class="embed-description">&lt;@750718563651944518&gt;<br>&lt;@536220784385851392&gt; hat die Schließung dieses Tickets angefordert.<br><br>Das Ticket wird automatisch &lt;t:1771273864:R&gt; geschlossen,<br>es sei denn, du klickst auf <strong>&quot;Ticket behalten&quot;</strong>.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/750718563651944518/6b134388a7942e973b13e960d84af27d.webp?size=64" alt="skytigertv" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">skytigertv</span>
+            
+            <span class="timestamp">16.02.2026, 16:31</span>
+          </div>
+          <div class="text">Okay, trotzdem Vielen lieben dank für deine Antwort 😄</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 16.02.2026, 16:31</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

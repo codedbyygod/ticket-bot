@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #62</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #62</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>TTV_NitsujHD</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1431492488173981789</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>13.03.2026, 22:03</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Bewerbung  <br>Kategorie: Helfer Bewerbung  <br><br><strong>Bewerber:</strong> Justin  <br><strong>Ingame-Name:</strong> TTVNitsujHD  <br><strong>Alter:</strong> 17 Jahre  <br><br><strong>Erfahrungen:</strong>  <br>- Viel Erfahrung mit <strong>Minecraft-Servern</strong>  <br>- Unterstützung beim Aufbau mehrerer Server  <br>- Gute Kenntnisse in <strong>Community-Arbeit</strong> und im Umgang mit Spielern  <br><br><strong>Motivation:</strong>  <br>- Möchte aktiv zur Verbesserung der Community beitragen  <br>- Wichtig ist ihm, neuen Spielern zu helfen und Konflikte zu klären  <br><br><strong>Onlinezeiten:</strong>  <br>- Täglich ab etwa <strong>18 Uhr</strong> verfügbar  <br>- Erreichbar über <strong>Discord</strong> (kurze Antwortverzögerungen von 5–10 Minuten)  <br><br><strong>Schwäche:</strong>  <br>- <strong>Lese-Rechtschreib-Schwäche</strong>, bemüht um klare Ausdrucksweise  <br><br><strong>Zusätzliche Angaben:</strong>  <br>- Aktuell im Besitz des <strong>Media-Rangs</strong>, bereit diesen abzugeben  <br>- Plant <strong>Streaming</strong> am Wochenende  <br><br><strong>Teamfähigkeit:</strong>  <br>- Teamplayer mit Verantwortungserfahrung aus <strong>Teamsportarten</strong> (Fußball, Badminton)  <br>- Ernsthafte Herangehensweise an Aufgaben und Problemlösungen  </div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.03.2026, 22:03</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.03.2026, 22:03</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #62 - Helfer Bewerbung 🤝<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1431492488173981789&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">13.03.2026, 22:04</span>
+          </div>
+          <div class="text">Bewerbung für den Helfer-Rang bei BeeBlocks<br><br>Hallo liebes BeeBlocks-Team,<br><br>hiermit möchte ich mich erneut als Helfer auf eurem Server bewerben.<br><br>Mir ist bewusst, dass ich bereits zweimal abgelehnt wurde, und ich kann die Gründe dafür nachvollziehen. Trotzdem habe ich mich entschieden, mich noch einmal zu bewerben, weil mir der Server wirklich am Herzen liegt und ich gerne aktiv dazu beitragen möchte, die Community weiter zu verbessern.<br><br>Meine Motivation<br><br>BeeBlocks ist für mich mehr als nur ein Minecraft-Server. Ich möchte ein Teil des Teams sein, das dafür sorgt, dass Spieler gerne auf dem Server spielen und sich willkommen fühlen. Besonders wichtig ist mir, neuen Spielern zu helfen, sich schnell zurechtzufinden, während gleichzeitig die bestehende Community weiterhin Spaß am Server hat.<br><br>Außerdem motiviert es mich, bei Problemen zu helfen, Streit zu klären und gemeinsam mit dem Team Lösungen zu finden, damit das Spielerlebnis für alle positiv bleibt.<br><br>Meine Stärken<br><br>Gute Kommunikationsfähigkeit<br><br>Ehrlichkeit und Zuverlässigkeit<br><br>Teamfähigkeit<br><br>Geduld im Umgang mit Spielern<br><br>Hilfsbereitschaft<br><br>Ruhiges und respektvolles Verhalten in Konfliktsituationen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">13.03.2026, 22:04</span>
+          </div>
+          <div class="text">Erfahrungen<br><br>Ich habe bereits viel Erfahrung mit Minecraft-Servern gesammelt und auch bei mehreren Servern beim Aufbau geholfen. Dadurch kenne ich mich mit Community-Arbeit und dem Umgang mit Spielern gut aus.<br><br>Onlinezeiten<br><br>Ich kann täglich ab etwa 18 Uhr online sein.<br>Über Discord bin ich ebenfalls erreichbar (bei Markierungen oder privaten Nachrichten). Es kann manchmal zu einer kurzen Antwortverzögerung von etwa 5–10 Minuten kommen.<br><br>Schwächen<br><br>Ich habe eine Lese-Rechtschreib-Schwäche. Dennoch bemühe ich mich immer, verständlich zu schreiben und mich klar auszudrücken.<br><br>Zusätzliche Angaben<br><br>Momentan besitze ich den Media-Rang auf dem Server. Falls ich als Helfer angenommen werde, würde ich diesen selbstverständlich abgeben. Trotzdem möchte ich weiterhin Content über den Server erstellen, um neue Spieler zu erreichen. Zusätzlich plane ich, am Wochenende gelegentlich abends zu streamen.<br><br>Warum ich gut ins Team passen würde<br><br>Ich bin ein Teamplayer und kann gut mit anderen Menschen zusammenarbeiten. Außerdem bin ich sportlich sehr teamorientiert: Ich spiele seit meinem 6. Lebensjahr Fußball im Verein und seit meinem 15. Lebensjahr zusätzlich Badminton. Dadurch habe ich gelernt, Verantwortung im Team zu übernehmen und respektvoll miteinander umzugehen.<br><br>Wenn ich eine Aufgabe bekomme, nehme ich sie ernst und versuche immer, eine Lösung für Probleme zu finden.<br><br>Persönliche Angaben<br><br>Name: Justin<br>Ingame-Name: TTVNitsujHD<br>Alter: 17 Jahre<br>Geburtsdatum: 10.12.2008<br>Ausbildung: Elektroniker für Energie- und Gebäudetechnik, zusätzlich Elektroniker für Sicherheitstechnik (Brandmelde- und Einbruchanlagen)<br><br>Ich würde mich sehr über eine positive Rückmeldung freuen und hoffe, euch bald im Team unterstützen zu dürfen.<br><br>Mit freundlichen Grüßen<br>Justin</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.03.2026, 22:04</span>
+          </div>
+          <div class="text">Vielen Dank für deine Bewerbung als Helfer auf unserem Server. Es ist schön zu sehen, dass dir die Community am Herzen liegt und du aktiv zur Verbesserung beitragen möchtest. Ich benötige noch einige Informationen, um deine Bewerbung vollständig zu erfassen:<br><br>1. <strong>Welche Erfahrungen hast du bereits in der Unterstützung von Spielern oder in ähnlichen Rollen?</strong><br>2. <strong>Wie viel Zeit kannst du wöchentlich investieren, um als Helfer aktiv zu sein?</strong><br>3. <strong>Wie würdest du konkret mit Konflikten zwischen Spielern umgehen?</strong><br><br>Bitte beantworte diese Fragen, damit ich deine Bewerbung weiterleiten kann.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.03.2026, 22:04</span>
+          </div>
+          <div class="text">Vielen Dank für deine Bewerbung, Justin. Ich werde die wichtigsten Informationen zusammenfassen, um sie an unser Team weiterzuleiten. <br><br><strong>Bewerber:</strong> Justin  <br><strong>Ingame-Name:</strong> TTVNitsujHD  <br><strong>Alter:</strong> 17 Jahre  <br><strong>Beruf:</strong> Elektroniker für Energie- und Gebäudetechnik, zusätzlich Elektroniker für Sicherheitstechnik  <br><br><strong>Erfahrungen:</strong>  <br>- Viel Erfahrung mit Minecraft-Servern  <br>- Unterstützung beim Aufbau mehrerer Server  <br>- Gute Kenntnisse in Community-Arbeit und im Umgang mit Spielern  <br><br><strong>Onlinezeiten:</strong>  <br>- Täglich ab etwa 18 Uhr verfügbar  <br>- Erreichbar über Discord (mit kurzen Antwortverzögerungen von 5–10 Minuten)  <br><br><strong>Schwäche:</strong>  <br>- Lese-Rechtschreib-Schwäche, bemüht um klare Ausdrucksweise  <br><br><strong>Zusätzliche Angaben:</strong>  <br>- Aktuell im Besitz des Media-Rangs, bereit diesen abzugeben  <br>- Plant Streaming am Wochenende  <br><br><strong>Teamfähigkeit:</strong>  <br>- Teamplayer mit Verantwortungserfahrung aus Teamsportarten (Fußball, Badminton)  <br>- Ernsthafte Herangehensweise an Aufgaben und Problemlösungen  <br><br>Ich werde diese Informationen nun an das Team weiterleiten. Bitte klicke auf den Button <strong>An Support senden</strong> oben im Ticket, um die Übergabe abzuschließen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.03.2026, 22:04</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.03.2026, 22:05</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Bewerbung  <br>Kategorie: Helfer Bewerbung  <br><br><strong>Bewerber:</strong> Justin  <br><strong>Ingame-Name:</strong> TTVNitsujHD  <br><strong>Alter:</strong> 17 Jahre  <br><br><strong>Erfahrungen:</strong>  <br>- Viel Erfahrung mit <strong>Minecraft-Servern</strong>  <br>- Unterstützung beim Aufbau mehrerer Server  <br>- Gute Kenntnisse in <strong>Community-Arbeit</strong> und im Umgang mit Spielern  <br><br><strong>Motivation:</strong>  <br>- Möchte aktiv zur Verbesserung der Community beitragen  <br>- Wichtig ist ihm, neuen Spielern zu helfen und Konflikte zu klären  <br><br><strong>Onlinezeiten:</strong>  <br>- Täglich ab etwa <strong>18 Uhr</strong> verfügbar  <br>- Erreichbar über <strong>Discord</strong> (kurze Antwortverzögerungen von 5–10 Minuten)  <br><br><strong>Schwäche:</strong>  <br>- <strong>Lese-Rechtschreib-Schwäche</strong>, bemüht um klare Ausdrucksweise  <br><br><strong>Zusätzliche Angaben:</strong>  <br>- Aktuell im Besitz des <strong>Media-Rangs</strong>, bereit diesen abzugeben  <br>- Plant <strong>Streaming</strong> am Wochenende  <br><br><strong>Teamfähigkeit:</strong>  <br>- Teamplayer mit Verantwortungserfahrung aus <strong>Teamsportarten</strong> (Fußball, Badminton)  <br>- Ernsthafte Herangehensweise an Aufgaben und Problemlösungen</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.03.2026, 22:09</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.03.2026, 22:09</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@697366329073860669&gt; hat deine Bewerbung übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">13.03.2026, 22:11</span>
+          </div>
+          <div class="text">Hey &lt;@1431492488173981789&gt; <br><br>Es freut mich zu hören, dass du Teil des Teams werden möchtest &amp;‘ dir erneut die Mühe gegeben hast, eine Bewerbung zu verfassen.<br><br>Ich würde dich gerne zu einem kleinen erst Gespräch einladen. Wann hättest du Zeit? <br><br>Liebe Grüße, <br>Angi <br>-# Beeblocks.net - Team</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">13.03.2026, 22:12</span>
+          </div>
+          <div class="text">Hey liebend gerne, müsste morgen so um 14 Uhr zeit haben. Gruß Justin</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">13.03.2026, 22:13</span>
+          </div>
+          <div class="text">Okay, ich schau was sich machen lässt und würde mich dann nochmal melden. <br><br>Schönen Abend noch.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">13.03.2026, 22:14</span>
+          </div>
+          <div class="text">ok vielen dank und danke gleichfalls</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">14.03.2026, 10:06</span>
+          </div>
+          <div class="text">Hey &lt;@1431492488173981789&gt; <br><br>Ich habe Rücksprache mit dem Team gehalten und wir sind zu dem Entschluss gekommen, dass wir dir eine Chance bei uns im Team geben. <br>Damit ist deine Bewerbung <strong>angenommen</strong>. <br><br>Dein Mediarang entfällt dadurch, solltest du weiterhin Videos posten möchte ich dich darauf hinweisen etwas längere Videos zu machen mit etwas mehr Qualität. Die Videos müssen gut durchdacht sein. <br><br>Ich erkläre dir gleich den Ablauf, wenn du nochmal Zeit hast.<br><br>Liebe Grüße, <br>Angi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1431492488173981789/1a2298a8611830ff31851fdeb576755a.webp?size=64" alt="nitsujhd" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nitsujhd</span>
+            
+            <span class="timestamp">14.03.2026, 10:09</span>
+          </div>
+          <div class="text">Hey, das freut mich sehr und ich hätte jetzt tatsächlich zeit und wegen den videos ich versuche halt über capcut weil ich alles gratis schneiden möchte aber hab ne person gefunden die mir helfen möchte mit dem schneiden usw also werd ich dass schon irgendwie hinbekommen. Liebe Grüße zurück Justin</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 14.03.2026, 10:48</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #3</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #3</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>noras_74</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1436995177288830986</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>11.02.2026, 22:27</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>bxn</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 536220784385851392</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Problembeschreibung</strong>  <br>Nutzer Noras sucht nach einem neuen Server, um seine Unterstützung anzubieten, da seine Bemühungen im MineVale-Server nicht gewürdigt wurden.  <br><br><strong>Wichtige Details</strong>  <br>- <strong>Erfahrung</strong>: Noras hat bereits viele Spieler auf den MineVale-Server gebracht.  <br>- <strong>Unterstützungsangebot</strong>: Verlosung von hochwertigen Gaming-Zubehör (Tastaturen, Mauspad, LED).  <br>- <strong>Mitgliedergewinnung</strong>: Bereits 100 Mitglieder in 1-2 Wochen auf seinem Discord-Server RAZE gewonnen.  <br><br><strong>Beweise</strong>  <br>- Keine spezifischen Beweise genannt.  <br><br><strong>Nächster Schritt</strong>  <br>Nutzer soll auf <strong>An Support senden</strong> klicken, um die Anfrage offiziell einzureichen.  <br>Falls Buttons nicht sichtbar: Hinweis „Buttons nicht sichtbar&quot; + ggf. Screenshot der ersten Bot-Nachricht nötig.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">11.02.2026, 22:27</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">11.02.2026, 22:27</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #3 - Allgemeiner Support ❓<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1436995177288830986&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1436995177288830986/613cda9deafc17882aa4791c134c253b.webp?size=64" alt="naurass_74" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">naurass_74</span>
+            
+            <span class="timestamp">11.02.2026, 22:30</span>
+          </div>
+          <div class="text">Moin Moin, <br>ich bin Noras wollte nur was fragen da ich gerne servern helfe, habe auch viele spieler in denn MineVale server gebracht, da aber meine mühe nicht geschätzt wurde von denn admins und denn owner suche ich einen neuen server denn ich helfen kann, du fragst dich bestimmt wie wir helfen. Ich verlose teilweise teure sachen wie tastaturen, mauspad, led usw. Es würde auch dnen server viele member bringen plus ich würde auf meinen DC server RAZE werbung bisschen machen da wir auch 100 member innerhalb 1-2 wochen gemacht haben, wenn du intresse hättest lass es mich bitte gerne wissen 🙂</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">11.02.2026, 22:31</span>
+          </div>
+          <div class="text">Hallo Noras,<br><br>vielen Dank für dein Interesse an unserem Server und deine Bereitschaft, zu helfen. Es ist großartig zu hören, dass du bereits Erfahrung im Community-Bereich hast und aktiv Mitglieder gewinnst.<br><br>Um deine Anfrage besser zu verstehen, wäre es hilfreich, wenn du mir folgende Informationen mitteilen könntest:<br><br>1. Was genau stellst du dir für eine Unterstützung bei unserem Server vor?<br>2. Hast du bereits konkrete Ideen oder Vorschläge, die du umsetzen möchtest?<br><br>Ich werde deine Informationen anschließend an das Team weiterleiten, damit wir darüber sprechen können. <br><br>Bitte klicke auf den Button <strong>An Support senden</strong>, um deine Anfrage offiziell einzureichen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">11.02.2026, 22:31</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">11.02.2026, 22:31</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Problembeschreibung</strong>  <br>Nutzer Noras sucht nach einem neuen Server, um seine Unterstützung anzubieten, da seine Bemühungen im MineVale-Server nicht gewürdigt wurden.  <br><br><strong>Wichtige Details</strong>  <br>- <strong>Erfahrung</strong>: Noras hat bereits viele Spieler auf den MineVale-Server gebracht.  <br>- <strong>Unterstützungsangebot</strong>: Verlosung von hochwertigen Gaming-Zubehör (Tastaturen, Mauspad, LED).  <br>- <strong>Mitgliedergewinnung</strong>: Bereits 100 Mitglieder in 1-2 Wochen auf seinem Discord-Server RAZE gewonnen.  <br><br><strong>Beweise</strong>  <br>- Keine spezifischen Beweise genannt.  <br><br><strong>Nächster Schritt</strong>  <br>Nutzer soll auf <strong>An Support senden</strong> klicken, um die Anfrage offiziell einzureichen.  <br>Falls Buttons nicht sichtbar: Hinweis „Buttons nicht sichtbar&quot; + ggf. Screenshot der ersten Bot-Nachricht nötig.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">11.02.2026, 22:32</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">11.02.2026, 22:32</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@536220784385851392&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1436995177288830986/613cda9deafc17882aa4791c134c253b.webp?size=64" alt="naurass_74" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">naurass_74</span>
+            
+            <span class="timestamp">11.02.2026, 22:32</span>
+          </div>
+          <div class="text">habe denn server nur auf tt gesehen und wurde darauf aufmerksam durch mein freund</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">11.02.2026, 22:35</span>
+          </div>
+          <div class="text">Hey &lt;@1436995177288830986&gt;,<br>vielen Dank für deine Nachricht und dein Angebot! Ich weiß es wirklich zu schätzen, dass du dir die Zeit genommen hast.<br>Aktuell suchen wir jedoch keine Promotion in dieser Form, da wir unseren Fokus eher auf organisches und langfristiges Wachstum legen. Trotzdem wünsche ich dir viel Erfolg dabei, einen Server zu finden, der gut zu deinem Konzept passt und deine Unterstützung wertschätzt.<br><br>Alles Gute dir!<br>Ben</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">11.02.2026, 23:04</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">Schließung angefordert ⏰</div>
+            <div class="embed-description">&lt;@1436995177288830986&gt;<br>&lt;@536220784385851392&gt; hat die Schließung dieses Tickets angefordert.<br><br>Das Ticket wird automatisch &lt;t:1770865482:R&gt; geschlossen,<br>es sei denn, du klickst auf <strong>&quot;Ticket behalten&quot;</strong>.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 11.02.2026, 23:06</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

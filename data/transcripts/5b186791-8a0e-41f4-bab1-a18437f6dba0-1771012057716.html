@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #12</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #12</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>jajaredenur</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1142528860584419529</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>13.02.2026, 18:27</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>𝓒𝓸𝓭𝓮𝓭𝓑𝔂𝓢𝓹𝓲𝓮𝓵𝓰𝓸𝓽𝓽</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1094578980209823764</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br><strong>Problembeschreibung</strong>  <br>Der Nutzer hat eine <strong>Chest</strong> geöffnet und die <strong>unsichtbaren Rahmen</strong> nicht erhalten, ohne eine Fehlermeldung zu erhalten.  <br><br><strong>Wichtige Details</strong>  <br>- <strong>Minecraft-Version</strong>: 1.21.8  <br>- <strong>Mods/Ressourcenpakete</strong>: nur Standard  <br>- <strong>Fehlerbeschreibung</strong>: Keine <strong>unsichtbaren Rahmen</strong> erhalten  <br><br><strong>Beweise</strong>  <br>- Keine vorhanden  <br><br><strong>Offene Fragen</strong>  <br>- Keine  <br><br><strong>Nächster Schritt</strong>  <br>Bitte klicke auf den Button <strong>An Support senden</strong>, um die Informationen an das Team weiterzuleiten. Falls die Buttons nicht sichtbar sind, teile dies bitte mit und sende ggf. einen Screenshot der ersten Bot-Nachricht.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 18:27</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 18:27</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #12 - Fehler melden 🐛<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1142528860584419529&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1142528860584419529/bef8c31079ab0c47a24fb105087309c4.webp?size=64" alt="jajaredenur" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">jajaredenur</span>
+            
+            <span class="timestamp">13.02.2026, 18:28</span>
+          </div>
+          <div class="text">Guten Abend die Damen und Herren 😄<br><br>Ich hab heute nh Chest aufgemacht und unsichtbare Rahmen gezogen, allerdings leider nicht bekommen 🙁<br><br>LG</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1471935909350998242/1471936045229674609/image.png?ex=6990bec4&is=698f6d44&hm=bd1ebce11835459b1513b39f675e021e91fa93a516e4c520f8d364f72419086a&" target="_blank" class="attachment">image.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 18:28</span>
+          </div>
+          <div class="text">Guten Abend,<br><br>ich verstehe, dass du Probleme mit dem Erhalt der <strong>unsichtbaren Rahmen</strong> aus einer <strong>Chest</strong> hast. Um dir weiterhelfen zu können, benötige ich bitte einige zusätzliche Informationen:<br><br>1. Welche <strong>Minecraft-Version</strong> nutzt du?<br>2. Welche <strong>Mods</strong> oder <strong>Ressourcenpakete</strong> sind aktiv?<br>3. Kannst du mir sagen, wie genau der Fehler reproduziert werden kann? (z.B. welche Schritte du gemacht hast)<br><br>Vielen Dank für deine Unterstützung. Ich werde die Informationen dann an das Team weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1142528860584419529/bef8c31079ab0c47a24fb105087309c4.webp?size=64" alt="jajaredenur" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">jajaredenur</span>
+            
+            <span class="timestamp">13.02.2026, 18:29</span>
+          </div>
+          <div class="text">-1.21.8<br>-Nur standart Sachen<br>-Nur Chest auf xd</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 18:29</span>
+          </div>
+          <div class="text">Danke für die Informationen.<br><br>Zusammengefasst:<br><br>- <strong>Minecraft-Version</strong>: 1.21.8<br>- <strong>Mods/Ressourcenpakete</strong>: nur Standard<br>- <strong>Fehlerbeschreibung</strong>: Du hast eine <strong>Chest</strong> geöffnet und die <strong>unsichtbaren Rahmen</strong> nicht erhalten.<br><br>Um den Fehler weiter zu untersuchen, wäre es hilfreich zu wissen, ob du eine spezielle Fehlermeldung erhalten hast oder ob einfach nichts passiert ist. <br><br>Bitte teile mir das mit, damit ich die Informationen an das Team weiterleiten kann.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1142528860584419529/bef8c31079ab0c47a24fb105087309c4.webp?size=64" alt="jajaredenur" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">jajaredenur</span>
+            
+            <span class="timestamp">13.02.2026, 18:29</span>
+          </div>
+          <div class="text">Nope keine Fehlermeldung</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 18:29</span>
+          </div>
+          <div class="text">Vielen Dank für die Rückmeldung.<br><br>Zusammenfassung der Meldung:<br><br>- <strong>Minecraft-Version</strong>: 1.21.8<br>- <strong>Mods/Ressourcenpakete</strong>: nur Standard<br>- <strong>Fehlerbeschreibung</strong>: Du hast eine <strong>Chest</strong> geöffnet und die <strong>unsichtbaren Rahmen</strong> nicht erhalten, ohne Fehlermeldung.<br><br>Bitte klicke jetzt auf den Button <strong>An Support senden</strong>, um die Informationen an das Team weiterzuleiten. <br><br>Das hilft uns, das Problem zu klären.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 18:29</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 18:29</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br><strong>Problembeschreibung</strong>  <br>Der Nutzer hat eine <strong>Chest</strong> geöffnet und die <strong>unsichtbaren Rahmen</strong> nicht erhalten, ohne eine Fehlermeldung zu erhalten.  <br><br><strong>Wichtige Details</strong>  <br>- <strong>Minecraft-Version</strong>: 1.21.8  <br>- <strong>Mods/Ressourcenpakete</strong>: nur Standard  <br>- <strong>Fehlerbeschreibung</strong>: Keine <strong>unsichtbaren Rahmen</strong> erhalten  <br><br><strong>Beweise</strong>  <br>- Keine vorhanden  <br><br><strong>Offene Fragen</strong>  <br>- Keine  <br><br><strong>Nächster Schritt</strong>  <br>Bitte klicke auf den Button <strong>An Support senden</strong>, um die Informationen an das Team weiterzuleiten. Falls die Buttons nicht sichtbar sind, teile dies bitte mit und sende ggf. einen Screenshot der ersten Bot-Nachricht.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 19:23</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 19:23</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@1094578980209823764&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1094578980209823764/53dfddfff6a265a442fec732c848dd35.webp?size=64" alt="codedbyspielgott" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">codedbyspielgott</span>
+            
+            <span class="timestamp">13.02.2026, 19:29</span>
+          </div>
+          <div class="text"><strong>Guten Abend &lt;@1142528860584419529&gt;,</strong><br><br>vielen Dank für deine Meldung.<br><br>Sobald wir den Fehler behoben haben, werden dir die fehlenden unsichtbaren Rahmen selbstverständlich nachträglich <strong>erstattet</strong>.<br>Das Item wird dir dann in eine Kiste auf deinem Plot gelegt.<br><br><strong>Mit freundlichen Grüßen</strong><br>&lt;@1094578980209823764&gt;</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">13.02.2026, 19:31</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">Schließung angefordert ⏰</div>
+            <div class="embed-description">&lt;@1142528860584419529&gt;<br>&lt;@1094578980209823764&gt; hat die Schließung dieses Tickets angefordert.<br><br>Das Ticket wird automatisch &lt;t:1771054300:R&gt; geschlossen,<br>es sei denn, du klickst auf <strong>&quot;Ticket behalten&quot;</strong>.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 13.02.2026, 19:47</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

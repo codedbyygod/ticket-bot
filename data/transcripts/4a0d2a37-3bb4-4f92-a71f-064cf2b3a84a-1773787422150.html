@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #86</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #86</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Tyler</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1286702988991135766</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>17.03.2026, 20:06</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Bewerbung  <br>Kategorie: Helfer Bewerbung  <br><br>- <strong>Minecraft-Name:</strong> idwnloadrnadmo2h  <br>- <strong>Motivation:</strong> Du möchtest als Helfer tätig werden, um eine bessere Gemeinschaft aufzubauen und gegen Cheater vorzugehen.  <br>- <strong>Aktive Zeit:</strong> Du kannst ca. <strong>90 Stunden</strong> pro Woche investieren.  <br>- <strong>Umgang mit Konflikten:</strong> Du würdest die Regeln durchsetzen und mit den Spielern reden.  <br><br>Vielen Dank für dein Engagement!</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:06</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:06</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #86 - Helfer Bewerbung 🤝<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1286702988991135766&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1286702988991135766/735a1855b146736d8efbaf1a645b602b.webp?size=64" alt="tyler20100455" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tyler20100455</span>
+            
+            <span class="timestamp">17.03.2026, 20:08</span>
+          </div>
+          <div class="text">Ich möchte mich gerne als Helper Bewerben, weil ich diesen Server mag und denn Server helfen will eine bessere Gemeinschaft aufzubauen , anstatt nur mit Hackern oder respektlosen Menschen zu spielen bin ich hiermit bereit die Personen dich sich nicht benehmen oder an die Regeln halten eine Konsequenz zu geben weil ich es nicht fair ein sehe gegenüber andere die denn Server normal spielen wollen, und auch spaß dran haben ,es einfach so ruiniert zu werden von irgendwelchen Cheatern. Ich bin oft aktiv, helfe auch, wenn man mich braucht, und bin immer bereit, ein Wort einzulegen. Vielen Dank für Ihre Zeit .</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:08</span>
+          </div>
+          <div class="text">Vielen Dank für deine Bewerbung als Helfer. Um deine Bewerbung weiter zu bearbeiten, benötige ich noch einige zusätzliche Informationen:<br><br>1. <strong>Welche Erfahrungen</strong> hast du im Umgang mit Spielern oder in ähnlichen Positionen?<br>2. <strong>Wie viel Zeit</strong> kannst du wöchentlich investieren, um als Helfer aktiv zu sein?<br>3. <strong>Wie würdest du mit Konflikten</strong> umgehen, die zwischen Spielern entstehen könnten?<br><br>Sobald ich diese Informationen habe, kann ich alles an das Team weiterleiten. Vielen Dank für dein Verständnis!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1286702988991135766/735a1855b146736d8efbaf1a645b602b.webp?size=64" alt="tyler20100455" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tyler20100455</span>
+            
+            <span class="timestamp">17.03.2026, 20:09</span>
+          </div>
+          <div class="text">90 stunden</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:09</span>
+          </div>
+          <div class="text">Vielen Dank für die Information zur Zeit, die du investieren kannst. <br><br>Ich benötige jedoch noch die anderen beiden Informationen:<br><br>1. <strong>Welche Erfahrungen</strong> hast du im Umgang mit Spielern oder in ähnlichen Positionen?<br>2. <strong>Wie würdest du mit Konflikten</strong> umgehen, die zwischen Spielern entstehen könnten?<br><br>Sobald ich alle Informationen habe, kann ich deine Bewerbung an das Team weiterleiten. Danke!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1286702988991135766/735a1855b146736d8efbaf1a645b602b.webp?size=64" alt="tyler20100455" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tyler20100455</span>
+            
+            <span class="timestamp">17.03.2026, 20:10</span>
+          </div>
+          <div class="text">ich würde sie regeln und mit denn reden</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:10</span>
+          </div>
+          <div class="text">Danke für deine Antwort zum Umgang mit Konflikten. Ich benötige jedoch noch die letzte Information:<br><br>1. <strong>Welche Erfahrungen</strong> hast du im Umgang mit Spielern oder in ähnlichen Positionen?<br><br>Sobald ich diese Information habe, kann ich deine Bewerbung an das Team weiterleiten. Vielen Dank!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1286702988991135766/735a1855b146736d8efbaf1a645b602b.webp?size=64" alt="tyler20100455" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tyler20100455</span>
+            
+            <span class="timestamp">17.03.2026, 20:10</span>
+          </div>
+          <div class="text">gut</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:10</span>
+          </div>
+          <div class="text">Es scheint, als hättest du mir nicht die gewünschte Information gegeben. Ich benötige noch:<br><br>1. <strong>Welche Erfahrungen</strong> hast du im Umgang mit Spielern oder in ähnlichen Positionen?<br><br>Mit dieser Angabe kann ich deine Bewerbung vollständig an das Team weiterleiten. Vielen Dank für deine Geduld!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1286702988991135766/735a1855b146736d8efbaf1a645b602b.webp?size=64" alt="tyler20100455" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tyler20100455</span>
+            
+            <span class="timestamp">17.03.2026, 20:11</span>
+          </div>
+          <div class="text">gute Erfahrungen mit anderen Spielern die sind nicht so sind ok</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:11</span>
+          </div>
+          <div class="text">Vielen Dank für die Informationen. Hier ist eine kurze Zusammenfassung deiner Bewerbung:<br><br>- <strong>Motivation:</strong> Du möchtest als Helfer tätig werden, um eine bessere Gemeinschaft aufzubauen und gegen Cheater vorzugehen.<br>- <strong>Aktive Zeit:</strong> Du kannst ca. <strong>90 Stunden</strong> pro Woche investieren.<br>- <strong>Umgang mit Konflikten:</strong> Du würdest die Regeln durchsetzen und mit den Spielern reden.<br><br>Ich werde diese Informationen nun an das Team weiterleiten. Bitte klicke auf den Button <strong>An Support senden</strong>, um die Bewerbung offiziell einzureichen. <br><br>Vielen Dank für dein Engagement!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1286702988991135766/735a1855b146736d8efbaf1a645b602b.webp?size=64" alt="tyler20100455" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">tyler20100455</span>
+            
+            <span class="timestamp">17.03.2026, 20:12</span>
+          </div>
+          <div class="text">idwnloadrnadmo2h das ist mein ing name</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:13</span>
+          </div>
+          <div class="text">Danke für deinen Minecraft-Namen. Hier ist die vollständige Zusammenfassung deiner Bewerbung:<br><br>- <strong>Minecraft-Name:</strong> idwnloadrnadmo2h<br>- <strong>Motivation:</strong> Du möchtest als Helfer tätig werden, um eine bessere Gemeinschaft aufzubauen und gegen Cheater vorzugehen.<br>- <strong>Aktive Zeit:</strong> Du kannst ca. <strong>90 Stunden</strong> pro Woche investieren.<br>- <strong>Umgang mit Konflikten:</strong> Du würdest die Regeln durchsetzen und mit den Spielern reden.<br><br>Bitte klicke auf den Button <strong>An Support senden</strong>, um deine Bewerbung offiziell einzureichen. Vielen Dank für dein Engagement!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:13</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:13</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Bewerbung  <br>Kategorie: Helfer Bewerbung  <br><br>- <strong>Minecraft-Name:</strong> idwnloadrnadmo2h  <br>- <strong>Motivation:</strong> Du möchtest als Helfer tätig werden, um eine bessere Gemeinschaft aufzubauen und gegen Cheater vorzugehen.  <br>- <strong>Aktive Zeit:</strong> Du kannst ca. <strong>90 Stunden</strong> pro Woche investieren.  <br>- <strong>Umgang mit Konflikten:</strong> Du würdest die Regeln durchsetzen und mit den Spielern reden.  <br><br>Vielen Dank für dein Engagement!</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:32</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 20:32</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@697366329073860669&gt; hat deine Bewerbung übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/e7ac138789152bf118a4a0a36fd8d52e.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">17.03.2026, 20:41</span>
+          </div>
+          <div class="text">Hey &lt;@1286702988991135766&gt; <br>Vielen Dank für dein Intresse, Teil des Teams zu werden. <br><br>Seit wann spielst du auf unserem Netzwerkk? <br><br>Liebe Grüße<br>Angi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">17.03.2026, 22:42</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">Schließung angefordert ⏰</div>
+            <div class="embed-description">&lt;@1286702988991135766&gt;<br>&lt;@697366329073860669&gt; hat die Schließung dieses Tickets angefordert.<br><br>Das Ticket wird automatisch &lt;t:1773787385:R&gt; geschlossen,<br>es sei denn, du klickst auf <strong>&quot;Ticket behalten&quot;</strong>.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 17.03.2026, 22:43</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

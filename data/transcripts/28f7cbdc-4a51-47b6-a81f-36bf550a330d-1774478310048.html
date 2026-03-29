@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #121</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #121</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>GGTZeraora1906</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1140924118540226581</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>23.03.2026, 19:38</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Minecraft-Name</strong>: Zeraora06  <br><strong>Anliegen</strong>: Der Nutzer hat einen <strong>unendlichen Wassereimer</strong> aus der <strong>Rainbow Create</strong> gezogen, der nach dem Aufsammeln des Wassers zu einem normalen Wassereimer wurde.  <br><strong>Zeitpunkt</strong>: Eimer um ca. <strong>20:30</strong> gezogen und um ca. <strong>20:35</strong> genutzt.  <br><br>Der Nutzer möchte wissen, warum dies passiert ist und ob eine <strong>Rückerstattung</strong> möglich ist.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">23.03.2026, 19:38</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">23.03.2026, 19:38</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #121 - Allgemeiner Support ❓<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1140924118540226581&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1140924118540226581/68163686528d6cf323a277b59e3ab34b.webp?size=64" alt="feraora0000" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">feraora0000</span>
+            
+            <span class="timestamp">23.03.2026, 19:43</span>
+          </div>
+          <div class="text">Guten Abend liebe Supporter/innen,<br><br>ich habe ein Anliegen: Ich habe einen unendlichen Wassereimer aus der Rainbow Create gezogen. Nachdem ich das Wasser jedoch wieder aufgesammelt habe, war dieser nur noch ein normaler Wassereimer. Deswegen würde ich gerne wissen, warum das passiert ist und ob es eine Rückerstattung geben könnte.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">23.03.2026, 19:44</span>
+          </div>
+          <div class="text">Guten Abend,<br><br>vielen Dank für deine Nachricht. Ich verstehe, dass du ein Anliegen bezüglich des unendlichen Wassereimers aus der Rainbow Create hast. <br><br>Um dir besser zu helfen, benötige ich folgende Informationen:<br><br>1. <strong>Minecraft-Name</strong>: Wie heißt du im Spiel?<br>2. <strong>Kurze Problembeschreibung</strong>: Was genau ist passiert? Hast du den Eimer direkt nach dem Ziehen verwendet?<br>3. <strong>Zeitpunkt</strong>: Wann hast du den Eimer gezogen und wann hast du das Wasser aufgesammelt?<br><br>Ich werde die Informationen dann an das Team weiterleiten. Vielen Dank für deine Mithilfe!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1140924118540226581/68163686528d6cf323a277b59e3ab34b.webp?size=64" alt="feraora0000" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">feraora0000</span>
+            
+            <span class="timestamp">23.03.2026, 19:44</span>
+          </div>
+          <div class="text">1.Zeraora06</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">23.03.2026, 19:44</span>
+          </div>
+          <div class="text">Vielen Dank für deinen Minecraft-Namen, <strong>Zeraora06</strong>.<br><br>Um dein Anliegen weiter zu bearbeiten, benötige ich noch folgende Informationen:<br><br>2. <strong>Kurze Problembeschreibung</strong>: Was genau ist passiert? Hast du den Eimer direkt nach dem Ziehen verwendet?<br>3. <strong>Zeitpunkt</strong>: Wann hast du den Eimer gezogen und wann hast du das Wasser aufgesammelt?<br><br>Ich danke dir für deine Geduld!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1140924118540226581/68163686528d6cf323a277b59e3ab34b.webp?size=64" alt="feraora0000" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">feraora0000</span>
+            
+            <span class="timestamp">23.03.2026, 19:46</span>
+          </div>
+          <div class="text">2.Ich habe den wassereimer direkt nach dem ziehen verwendet.<br><br>3.Gezogen um ca. 20:30 genutzt um ca. 20:35</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">23.03.2026, 19:46</span>
+          </div>
+          <div class="text">Vielen Dank für die zusätzlichen Informationen.<br><br>Zusammenfassung deines Anliegens:<br>- <strong>Minecraft-Name</strong>: Zeraora06<br>- <strong>Problembeschreibung</strong>: Der unendliche Wassereimer wurde direkt nach dem Ziehen verwendet und wurde danach zu einem normalen Wassereimer.<br>- <strong>Zeitpunkt</strong>: Eimer um ca. 20:30 gezogen und um ca. 20:35 genutzt.<br><br>Ich werde diese Informationen nun an das Team weiterleiten. Bitte klicke auf den Button <strong>An Support senden</strong>, der oben im Ticket bei der ersten Bot-Nachricht zu finden ist. Dieser Button übergibt dein Anliegen direkt an das Team.<br><br>Vielen Dank für deine Mithilfe!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">23.03.2026, 19:46</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">23.03.2026, 19:46</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Minecraft-Name</strong>: Zeraora06  <br><strong>Anliegen</strong>: Der Nutzer hat einen <strong>unendlichen Wassereimer</strong> aus der <strong>Rainbow Create</strong> gezogen, der nach dem Aufsammeln des Wassers zu einem normalen Wassereimer wurde.  <br><strong>Zeitpunkt</strong>: Eimer um ca. <strong>20:30</strong> gezogen und um ca. <strong>20:35</strong> genutzt.  <br><br>Der Nutzer möchte wissen, warum dies passiert ist und ob eine <strong>Rückerstattung</strong> möglich ist.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">23.03.2026, 20:37</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">23.03.2026, 20:37</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@697366329073860669&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">23.03.2026, 20:38</span>
+          </div>
+          <div class="text">Hey &lt;@1140924118540226581&gt; <br><br>Es tut uns leid, dass die Itemfunktion eingeschränkt war. Wir sind an dem Fehler dran und schauen uns das bei dir einmal an. <br><br>Den Wassereimer erstatten wir dir wieder, wenn wir alles geprüft haben. <br><br>Liebe Grüße <br>Angi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1140924118540226581/68163686528d6cf323a277b59e3ab34b.webp?size=64" alt="feraora0000" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">feraora0000</span>
+            
+            <span class="timestamp">24.03.2026, 17:03</span>
+          </div>
+          <div class="text">alles klar</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1140924118540226581/68163686528d6cf323a277b59e3ab34b.webp?size=64" alt="feraora0000" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">feraora0000</span>
+            
+            <span class="timestamp">25.03.2026, 18:24</span>
+          </div>
+          <div class="text">Ich wollte mal fragen wie es aktuell aussieht mit meinen underlichen Wassereimer?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">25.03.2026, 19:52</span>
+          </div>
+          <div class="text">Hey &lt;@1140924118540226581&gt; <br><br>Ich habe dein Ticket nochmal an ben weitergeleitet.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">25.03.2026, 19:55</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">25.03.2026, 19:56</span>
+          </div>
+          <div class="text">Hey &lt;@1140924118540226581&gt; bist du gerade online dann kann ich dir den Eimer geben 👍</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">25.03.2026, 19:58</span>
+          </div>
+          <div class="text">Ansonsten erstell gerne ein Grundstück damit ich dir den Eimer dort deponieren kann</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1140924118540226581/68163686528d6cf323a277b59e3ab34b.webp?size=64" alt="feraora0000" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">feraora0000</span>
+            
+            <span class="timestamp">25.03.2026, 22:12</span>
+          </div>
+          <div class="text">Ich bin mit auf dem plot von XxCPVPxX</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1140924118540226581/68163686528d6cf323a277b59e3ab34b.webp?size=64" alt="feraora0000" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">feraora0000</span>
+            
+            <span class="timestamp">25.03.2026, 22:20</span>
+          </div>
+          <div class="text">und bin gerade online</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">25.03.2026, 22:37</span>
+          </div>
+          <div class="text">Hast ihn erhalten!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1140924118540226581/68163686528d6cf323a277b59e3ab34b.webp?size=64" alt="feraora0000" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">feraora0000</span>
+            
+            <span class="timestamp">25.03.2026, 22:38</span>
+          </div>
+          <div class="text">danke</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 25.03.2026, 22:38</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

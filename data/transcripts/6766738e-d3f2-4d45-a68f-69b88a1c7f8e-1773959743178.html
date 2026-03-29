@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #100</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #100</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Pfandflxsche</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1025340063980208178</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>19.03.2026, 21:48</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>𝓒𝓸𝓭𝓮𝓭𝓑𝔂𝓢𝓹𝓲𝓮𝓵𝓰𝓸𝓽𝓽</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1094578980209823764</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Minecraft-Name</strong>: Pfandflxsche  <br><strong>Anliegen</strong>: Anfrage nach 8 verschiedenen <strong>Plots</strong> für ein <strong>Merge</strong>.  <br><br>Die Anfrage wird an das Team weitergeleitet.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 21:48</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 21:48</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #100 - Allgemeiner Support ❓<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1025340063980208178&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1025340063980208178/d283d58b573f846c1d5a6a03c7c87d71.webp?size=64" alt="pfandflxsche" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">pfandflxsche</span>
+            
+            <span class="timestamp">19.03.2026, 21:49</span>
+          </div>
+          <div class="text">Hallo ich brauche nochmal 8 verschiedene plots die von inaktiven Besitzern gehalten werden</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 21:49</span>
+          </div>
+          <div class="text">Hallo,<br><br>um dir bei deinem Anliegen zu helfen, benötige ich einige weitere Informationen:<br><br>1. <strong>Minecraft-Name</strong>: Wie lautet dein Minecraft-Name?<br>2. <strong>Kurze Problembeschreibung</strong>: Könntest du bitte genauer erklären, wofür du die 8 verschiedenen Plots benötigst?<br><br>Sobald ich diese Informationen habe, kann ich dein Anliegen an das Team weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1025340063980208178/d283d58b573f846c1d5a6a03c7c87d71.webp?size=64" alt="pfandflxsche" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">pfandflxsche</span>
+            
+            <span class="timestamp">19.03.2026, 21:49</span>
+          </div>
+          <div class="text">Ich bin Pfandflxsche und ich hätte die 8 plots gerne für mein merge</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 21:49</span>
+          </div>
+          <div class="text">Vielen Dank für die Informationen, Pfandflxsche.<br><br>Zusammenfassung deines Anliegens:<br>- <strong>Minecraft-Name</strong>: Pfandflxsche<br>- <strong>Anliegen</strong>: Du benötigst 8 verschiedene Plots für ein Merge.<br><br>Ich werde diese Anfrage an das Team weiterleiten. Bitte klicke auf den Button <strong>An Support senden</strong>, um die Übergabe zu vollziehen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 21:49</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 21:49</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Allgemeiner Support  <br><br><strong>Minecraft-Name</strong>: Pfandflxsche  <br><strong>Anliegen</strong>: Anfrage nach 8 verschiedenen <strong>Plots</strong> für ein <strong>Merge</strong>.  <br><br>Die Anfrage wird an das Team weitergeleitet.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 21:51</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 21:51</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@1094578980209823764&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1094578980209823764/53dfddfff6a265a442fec732c848dd35.webp?size=64" alt="codedbyspielgott" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">codedbyspielgott</span>
+            
+            <span class="timestamp">19.03.2026, 21:54</span>
+          </div>
+          <div class="text"><strong>Guten Abend &lt;@1025340063980208178&gt;, </strong><br><br>ich würde dich bitten einmal mir alle 8 Plot IDs zu schicken von den Plots mit /p i kannst du diese einsehen. Anschließend werde ich die Aktivität der Spieler prüfen und dir dann eine Rückmeldung geben. <br><br><strong>Mit freundlichen Grüßen</strong><br>&lt;@1094578980209823764&gt;<br>-# Beeblocks.net Netzwerk 🐝</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1025340063980208178/d283d58b573f846c1d5a6a03c7c87d71.webp?size=64" alt="pfandflxsche" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">pfandflxsche</span>
+            
+            <span class="timestamp">19.03.2026, 22:03</span>
+          </div>
+          <div class="text">ich brauche folgende Plots (ID, Name):       (17,18, Juri29081)      (18,18 Pferdegirl_2013)      (19,18 Frogs0nCrocs (das 2.te O ist ne null))    (19,19 jojo20112)                   (19;20 KING1oof1)     (18,20 RealPandaX)         (17,21 HendrikW428)        (14,21 mRcOBBLE_LP)  Hoffe das ist nicht zu kryptisch 🙂</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1094578980209823764/53dfddfff6a265a442fec732c848dd35.webp?size=64" alt="codedbyspielgott" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">codedbyspielgott</span>
+            
+            <span class="timestamp">19.03.2026, 22:17</span>
+          </div>
+          <div class="text"><strong>Vielen Dank &lt;@1025340063980208178&gt;, </strong><br><br>Infos zu den Plots:<br>17;18 - Genehmigt <br>18;18 - Genehmigt<br>19;18 - Genehmigt<br>19;19 - Abgelehnt<br>19;20 - Rückmeldung wenn sinnvoll. <br>18;20 - Genehmigt <br>17;21 - Genehmigt <br>14,21 - Genehmigt<br><br>Die Plots sind nun freigegeben. <br><br>Viel Spaß noch auf BeeBlocks.net!<br><br><strong>Mit freundlichen Grüßen</strong><br>&lt;@1094578980209823764&gt; <br>-# BeeBlocks.net Netzwerk</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1025340063980208178/d283d58b573f846c1d5a6a03c7c87d71.webp?size=64" alt="pfandflxsche" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">pfandflxsche</span>
+            
+            <span class="timestamp">19.03.2026, 22:19</span>
+          </div>
+          <div class="text">Hey erstmal vielen vielen Dank dir, ich gehe davon aus des die ID 1919 von jojo20112 noch aktiv spielt, richtig, aber aus der ID 19;20 werde ich nicht so ganz schlau</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1025340063980208178/d283d58b573f846c1d5a6a03c7c87d71.webp?size=64" alt="pfandflxsche" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">pfandflxsche</span>
+            
+            <span class="timestamp">19.03.2026, 22:24</span>
+          </div>
+          <div class="text">&lt;@1094578980209823764&gt;</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1025340063980208178/d283d58b573f846c1d5a6a03c7c87d71.webp?size=64" alt="pfandflxsche" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">pfandflxsche</span>
+            
+            <span class="timestamp">19.03.2026, 22:26</span>
+          </div>
+          <div class="text">oder liegt es bei der 19 : 19 daran das da mehr gebaut wurde als das Starterhaus, könntest du mir bei beiden spielern sagen wie aktiv diese sind</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1094578980209823764/53dfddfff6a265a442fec732c848dd35.webp?size=64" alt="codedbyspielgott" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">codedbyspielgott</span>
+            
+            <span class="timestamp">19.03.2026, 22:29</span>
+          </div>
+          <div class="text">Da der Spieler noch nicht lange inaktiv ist und auf dem Plot mehr als nur ein Standardhaus vorhanden ist, wird das Plot 19;19 nicht gelöscht.<br><br>Das Plot 19;20 ergibt in diesem Zusammenhang wenig Sinn, da du das Plot 19;19 nicht übernehmen kannst. Falls du das Plot 19;20 dennoch haben möchtest, gib einfach Bescheid. <br><br>&lt;@1025340063980208178&gt;</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1025340063980208178/d283d58b573f846c1d5a6a03c7c87d71.webp?size=64" alt="pfandflxsche" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">pfandflxsche</span>
+            
+            <span class="timestamp">19.03.2026, 22:31</span>
+          </div>
+          <div class="text">Okay alles klar kannst du mir noch sagen, wie lange sowas dauern kann und 2. ich hätte das plot sehr gerne trz, weil ich das plot 18;20 besitze</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1025340063980208178/d283d58b573f846c1d5a6a03c7c87d71.webp?size=64" alt="pfandflxsche" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">pfandflxsche</span>
+            
+            <span class="timestamp">19.03.2026, 22:31</span>
+          </div>
+          <div class="text">also eine direkte Anbindung aus westen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1094578980209823764/53dfddfff6a265a442fec732c848dd35.webp?size=64" alt="codedbyspielgott" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">codedbyspielgott</span>
+            
+            <span class="timestamp">19.03.2026, 22:35</span>
+          </div>
+          <div class="text">Alles klar &lt;@1025340063980208178&gt;, <br><br>bekommen wir hin. Melde dich gerne in 1 Woche erneut wegen dem anderen Plot. <br><br>Sollte sich dein Anliegen hiermit geklärt hat. Kannst du das Ticket gerne schließen. <br><br>Schönen Abend dir noch.<br><br><strong>Mit freundlichen Grüßen</strong><br>&lt;@1094578980209823764&gt; <br>-# BeeBlocks.net Netzwerk 🐝</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1025340063980208178/d283d58b573f846c1d5a6a03c7c87d71.webp?size=64" alt="pfandflxsche" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">pfandflxsche</span>
+            
+            <span class="timestamp">19.03.2026, 22:35</span>
+          </div>
+          <div class="text">Ja vielen Dank 😄 schönen Abend noch</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 19.03.2026, 22:35</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

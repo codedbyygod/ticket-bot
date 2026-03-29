@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #44</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #44</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Sushi vavory</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1334974488948768871</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>08.03.2026, 13:51</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>bxn</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 536220784385851392</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Entbannungsantrag  <br><br><strong>Minecraft-Name:</strong> Nicht angegeben  <br><strong>Grund des Banns:</strong> Toxisches Verhalten (Schreiben von &quot;ss&quot; im Chat)  <br><strong>Begründung:</strong> Der Nutzer argumentiert, dass das Schreiben von &quot;ss&quot; im Chat nicht als toxisches Verhalten angesehen werden sollte.  <br><br>Der Nutzer hat um eine Überprüfung seines Banns gebeten, da er der Meinung ist, dass sein Verhalten nicht beleidigend oder schädlich war. Weitere Details zu der konkreten Situation und der Dauer des Banns wurden nicht bereitgestellt.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 13:51</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 13:51</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #44 - Entbannungsantrag ⚖️<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1334974488948768871&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 13:51</span>
+          </div>
+          <div class="text">Ich wurde für toxischen Verhalten gebannt obwohl ich nur ss in den chat geschrieben hab wegen dem tut</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 13:51</span>
+          </div>
+          <div class="text">Hallo,<br><br>ich verstehe, dass du für <strong>toxisches Verhalten</strong> gebannt wurdest. Damit ich deinen Entbannungsantrag weiterleiten kann, benötige ich einige Informationen von dir:<br><br>1. Warum genau wurde der Spieler gebannt? (z.B. eine konkrete Situation)<br>2. Verstehst du deinen Fehler in dieser Situation?<br>3. Warum solltest du entbannt werden?<br>4. Wie lange ist der Ban her?<br><br>Bitte beantworte diese Fragen, damit ich die Informationen an das Team weiterleiten kann.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 13:53</span>
+          </div>
+          <div class="text">1.Ich habe ss in den chat geschrieben 2.ich verstehe ihn nicht weil ss nicht toxischen ist 3. Weil ich phn hrund gebannt wurde 4.7minuten her</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 13:53</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 13:53</span>
+          </div>
+          <div class="text">Vielen Dank für die Informationen. Hier ist eine kurze Zusammenfassung:<br><br>1. <strong>Grund für den Bann</strong>: Du hast „ss“ in den Chat geschrieben.<br>2. <strong>Verständnis des Fehlers</strong>: Du verstehst den Vorwurf nicht, da du „ss“ nicht für toxisch hältst.<br>3. <strong>Grund für Entbannung</strong>: Du möchtest entbannt werden, weil du der Meinung bist, dass der Bann unrechtmäßig war.<br>4. <strong>Dauer des Bans</strong>: Der Ban liegt 7 Minuten zurück.<br><br>Bitte klicke auf den Button <strong>An Support senden</strong>, um diese Informationen an das Team weiterzuleiten. Der Button befindet sich oben im Ticket bei der ersten Bot-Nachricht.<br><br>Wenn du den Button nicht finden kannst, lass es mich bitte wissen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 13:53</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Entbannungsantrag  <br><br><strong>Minecraft-Name:</strong> Nicht angegeben  <br><strong>Grund des Banns:</strong> Toxisches Verhalten (Schreiben von &quot;ss&quot; im Chat)  <br><strong>Begründung:</strong> Der Nutzer argumentiert, dass das Schreiben von &quot;ss&quot; im Chat nicht als toxisches Verhalten angesehen werden sollte.  <br><br>Der Nutzer hat um eine Überprüfung seines Banns gebeten, da er der Meinung ist, dass sein Verhalten nicht beleidigend oder schädlich war. Weitere Details zu der konkreten Situation und der Dauer des Banns wurden nicht bereitgestellt.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 13:54</span>
+          </div>
+          <div class="text">i_say_why is mein ign</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 13:56</span>
+          </div>
+          <div class="text">Hallooo</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 13:58</span>
+          </div>
+          <div class="text">Kann doch nicht sein</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 13:58</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">08.03.2026, 13:58</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@536220784385851392&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 13:59</span>
+          </div>
+          <div class="text">Hallo</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">08.03.2026, 14:00</span>
+          </div>
+          <div class="text">Hallo i_say_why, Du wurdest gebannt da du &quot;ss&quot; geschrieben hast.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 14:00</span>
+          </div>
+          <div class="text">Ja das is doch nicht toxisch</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">08.03.2026, 14:00</span>
+          </div>
+          <div class="text">Die bedeutung von &quot;ss&quot; ist dir nicht bewusst?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 14:00</span>
+          </div>
+          <div class="text">Screenshot</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 14:01</span>
+          </div>
+          <div class="text">Was hast du damit verstanden</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">08.03.2026, 14:02</span>
+          </div>
+          <div class="text">&quot;ss&quot; hat eine rechtsextremistische bedeutung</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 14:02</span>
+          </div>
+          <div class="text">Welche</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 14:02</span>
+          </div>
+          <div class="text">Ich kenne die Bedeutung nicht</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 14:02</span>
+          </div>
+          <div class="text">Und wie wollt ihr wissen das ich das damit gemeint habt</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">08.03.2026, 14:02</span>
+          </div>
+          <div class="text">Wieso hast du es den geschrieben?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 14:02</span>
+          </div>
+          <div class="text">Wegen dem tutorial</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 14:03</span>
+          </div>
+          <div class="text">Hab eif irgendwas geschrieben</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">08.03.2026, 14:04</span>
+          </div>
+          <div class="text">Okay, die Begründung ist absolut nachvollziehbar! Du wirst entbannt und wir endschuldigen uns für die Umstände 👍</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1334974488948768871/e04c540c4044134868b979bce5e4a1f0.webp?size=64" alt="sushivavory" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">sushivavory</span>
+            
+            <span class="timestamp">08.03.2026, 14:05</span>
+          </div>
+          <div class="text">Ok dankeschön</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 08.03.2026, 15:59</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

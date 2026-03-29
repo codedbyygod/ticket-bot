@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #96</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #96</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>[TNO]GhostMan | Denis</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 375253779299303424</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>19.03.2026, 15:37</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br>- <strong>Problem</strong>: Gekauftes Item (Creeper-Kopf für 2.300) ist nicht im Rucksack oder Inventar.  <br>- <strong>Minecraft-Version</strong>: 1.21  <br>- <strong>Mods/Ressourcenpakete</strong>: Nur vom Server.  <br><br>Bitte klicke auf den Button <strong>An Support senden</strong> oben im Ticket, um die Meldung an das Team weiterzuleiten. Das Team wird sich dann um dein Anliegen kümmern.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 15:37</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 15:37</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #96 - Fehler melden 🐛<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@375253779299303424&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">19.03.2026, 15:39</span>
+          </div>
+          <div class="text">Ich habe gerade im Auctionhaus wieder was ersteigert und es ist wieder nicht im Rucksack oder im Inventar drin 🙁 <br>Habe ein Creeper Kopf für 2,300 ersteigert</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1484214242650361887/1484214826803920926/2026-03-19_16.34.34.png?ex=69c00d46&is=69bebbc6&hm=7673a7cee5c2c01e9e47eb54dbadc5188ec3d1059638b46df6a1d690a7e2b123&" target="_blank" class="attachment">2026-03-19_16.34.34.png</a><a href="https://cdn.discordapp.com/attachments/1484214242650361887/1484214827344724038/2026-03-19_16.36.04.png?ex=69c00d46&is=69bebbc6&hm=5d587acdcef3139d9aa60930955f4ec6a3a383213bd6aea18cef22375823b29a&" target="_blank" class="attachment">2026-03-19_16.36.04.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 15:39</span>
+          </div>
+          <div class="text">Danke für deine Meldung. Ich werde die Informationen für das Team sammeln.<br><br>Bitte beantworte mir folgende Fragen:<br><br>1. Welche <strong>Minecraft-Version</strong> nutzt du?<br>2. Welche <strong>Mods</strong> oder <strong>Ressourcenpakete</strong> sind aktiv?<br><br>Ich werde dann alles Weitere für dich vorbereiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">19.03.2026, 15:40</span>
+          </div>
+          <div class="text">Minecraft Version: 1.21<br>Mods RessourcenPackete nur vom Server</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 15:41</span>
+          </div>
+          <div class="text">Danke für die Informationen. Ich fasse zusammen:<br><br>- <strong>Problem</strong>: Gekauftes Item (Creeper-Kopf für 2.300) ist nicht im Rucksack oder Inventar.<br>- <strong>Minecraft-Version</strong>: 1.21<br>- <strong>Mods/Ressourcenpakete</strong>: Nur vom Server.<br><br>Bitte klicke auf den Button <strong>An Support senden</strong> oben im Ticket, um die Meldung an das Team weiterzuleiten. <br><br>Das Team wird sich dann um dein Anliegen kümmern.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 15:41</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 15:41</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br>- <strong>Problem</strong>: Gekauftes Item (Creeper-Kopf für 2.300) ist nicht im Rucksack oder Inventar.  <br>- <strong>Minecraft-Version</strong>: 1.21  <br>- <strong>Mods/Ressourcenpakete</strong>: Nur vom Server.  <br><br>Bitte klicke auf den Button <strong>An Support senden</strong> oben im Ticket, um die Meldung an das Team weiterzuleiten. Das Team wird sich dann um dein Anliegen kümmern.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 15:44</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">19.03.2026, 15:44</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@697366329073860669&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">19.03.2026, 15:45</span>
+          </div>
+          <div class="text">Die sache ist wenn ich direkt ersteiger im AH bekomm ich es ins Inventar da war noch nie ein problem</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">19.03.2026, 15:45</span>
+          </div>
+          <div class="text">Hey &lt;@375253779299303424&gt; <br><br>Es tut uns leid, dass du diese Erfahrung wieder machen musstest. Wir schauen uns den Fehler mal an. <br><br>Wir erstatten dir den Kopf gleich wieder. <br><br>Liebe Grüße,<br>Angi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">19.03.2026, 15:45</span>
+          </div>
+          <div class="text">Alles gut 🙂</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">19.03.2026, 15:46</span>
+          </div>
+          <div class="text">Fehler sind da um behoben zu werden 🙂</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">19.03.2026, 15:47</span>
+          </div>
+          <div class="text">Da hast du recht, deswegen bedanken wir uns auch bei dir, dass du dabei hilfst, den Server zu verbesssern.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">19.03.2026, 15:47</span>
+          </div>
+          <div class="text">Gerne, möchte ja auch das andere das Problem nicht haben und einen flüssigen spielspaß hier haben 🙂</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">19.03.2026, 15:48</span>
+          </div>
+          <div class="text">Habe dir den kopf aus eigener Tasche zurückkgegeben, ich lasse das Ticket erstmal noch offen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">19.03.2026, 15:49</span>
+          </div>
+          <div class="text">Okay danke nochmal für die schnelle antwort und hilfe. Alles klar dann weiß ich bescheid 🙂</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">20.03.2026, 21:17</span>
+          </div>
+          <div class="text">Kann leider kein neues Ticket aufmachen deswegen poste ich es einfach mal hier rein. <br>Weiß ja nicht ob die so aussehen sollen 😛 mich stört es jetzt nicht wollte es nur mal bekannt geben 🙂 <br>Mfg Mancuja</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1484214242650361887/1484662256527740979/2026-03-20_21.25.15.png?ex=69bfb3b9&is=69be6239&hm=d7bd5dbb0aefddea4f6830f37a01e45a7d7002d2a39c9808de2ce619e530ba55&" target="_blank" class="attachment">2026-03-20_21.25.15.png</a><a href="https://cdn.discordapp.com/attachments/1484214242650361887/1484662257630576753/2026-03-20_21.25.09.png?ex=69bfb3b9&is=69be6239&hm=03326e34593eb3d6106687eb5f7aded0d2b9a51c5801cbbb5902c888964b5a21&" target="_blank" class="attachment">2026-03-20_21.25.09.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 07:36</span>
+          </div>
+          <div class="text">Ich glaube das liegt an deinem texturepack weil bei mir sehen die normal aus</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">21.03.2026, 07:47</span>
+          </div>
+          <div class="text">oh okay dann ist es bei mir der fehler</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">21.03.2026, 10:32</span>
+          </div>
+          <div class="text">Hab gerade Sniffer Egg für 2,400 ersteigert. Leider wieder nicht im Inventar oder im AH Rucksack 🙁</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1484214242650361887/1484862159610576996/2026-03-21_11.28.34.png?ex=69bfc526&is=69be73a6&hm=ce3287bb88c36e0e0f31972652368edd55842268ab9d47f77b2386f4be41a046&" target="_blank" class="attachment">2026-03-21_11.28.34.png</a><a href="https://cdn.discordapp.com/attachments/1484214242650361887/1484862160004714526/2026-03-21_11.28.48.png?ex=69bfc526&is=69be73a6&hm=9ccbf7fed3c27b282b15316ee0863ed38cb33a3f3fd641f36abd0a70c05c9ff5&" target="_blank" class="attachment">2026-03-21_11.28.48.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 10:35</span>
+          </div>
+          <div class="text">Geben wir dir später zurück</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 10:36</span>
+          </div>
+          <div class="text">Schau mal bei abgelaufene Auktion</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">21.03.2026, 10:58</span>
+          </div>
+          <div class="text">Da wo der rote punkt ist im AH ?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 11:02</span>
+          </div>
+          <div class="text">Weiß gerade das Feld nicht wie das aussieht</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">21.03.2026, 11:12</span>
+          </div>
+          <div class="text">Der rote punkt da ?</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1484214242650361887/1484872433461755935/2026-03-21_12.11.14.png?ex=69bfceb7&is=69be7d37&hm=5e26eca112fc186178e5854946a495b931816c3cd6cde9a14ef6cc8fdd3b307f&" target="_blank" class="attachment">2026-03-21_12.11.14.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 11:36</span>
+          </div>
+          <div class="text">Geh mal oben rechts neben der Suche drauf</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">21.03.2026, 11:37</span>
+          </div>
+          <div class="text">Da stehen meine auktionen  drin was ich anbiete</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">21.03.2026, 11:37</span>
+          </div>
+          
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1484214242650361887/1484878733662752899/2026-03-21_12.36.41.png?ex=69bfd495&is=69be8315&hm=9c418c589ffb7900949797245e95143ce15d2465be7f728da77196a05affc4d0&" target="_blank" class="attachment">2026-03-21_12.36.41.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 11:59</span>
+          </div>
+          <div class="text">Okay ich schau später nochmal</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">21.03.2026, 12:01</span>
+          </div>
+          <div class="text">Alles klar kein stress 🙂</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 14:18</span>
+          </div>
+          <div class="text">Das schnüfflerei liegt bei dir auf deinem Plot 😇</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/375253779299303424/423ae67143690baeee3fd35d4b01b869.webp?size=64" alt="ghostman_ghost" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">ghostman_ghost</span>
+            
+            <span class="timestamp">21.03.2026, 15:37</span>
+          </div>
+          <div class="text">Alles klar danke für die hilfe 🙂</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">21.03.2026, 15:39</span>
+          </div>
+          <div class="text">Immer wieder gerne</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 21.03.2026, 20:17</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

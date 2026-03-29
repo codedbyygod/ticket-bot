@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #25</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #25</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>bela</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1403218665767305248</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>20.02.2026, 20:46</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>bxn</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 536220784385851392</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Bewerbung  <br>Kategorie: Media Bewerbung  <br><br><strong>Problembeschreibung</strong>  <br>Nutzer Labaluhh123 hat sich als Admin beworben, ist jedoch erst 13 Jahre alt und benötigt Informationen für eine Media-Bewerbung.  <br><br><strong>Wichtige Details</strong>  <br>- <strong>Alter:</strong> 13 Jahre  <br>- <strong>Verfügbare Zeit:</strong> ca. 6 Stunden pro Woche  <br>- <strong>Bisherige Rollen:</strong> Helper, Owner 2, Mod, Sup Admin  <br>- <strong>Anfrage:</strong> Bewerbung für eine Media-Position  <br><br><strong>Beweise</strong>  <br>- Keine spezifischen Beweise oder Beispiele für Media-Content angegeben.  <br><br><strong>Offene Fragen</strong>  <br>- Auf welchen <strong>Social-Media-Plattformen</strong> ist der Nutzer aktiv?  <br>- Wie viele <strong>Follower</strong> hat er auf diesen Plattformen?  <br>- Welche Art von <strong>Media-Content</strong> erstellt er?  <br>- Kann er <strong>Beispiele</strong> seiner Arbeit zeigen?  <br>- Wie oft postet er Inhalte?  <br><br><strong>Nächster Schritt</strong>  <br>Nutzer soll auf <strong>An Support senden</strong> klicken.  <br>Falls Buttons nicht sichtbar: Hinweis „Buttons nicht sichtbar&quot; + Screenshot der ersten Bot-Nachricht nötig.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">20.02.2026, 20:46</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">20.02.2026, 20:46</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #25 - Media Bewerbung 📸<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1403218665767305248&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1403218665767305248/bdb36a7b71b25362cb7188b3d99ded08.webp?size=64" alt="bela06045" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bela06045</span>
+            
+            <span class="timestamp">20.02.2026, 20:47</span>
+          </div>
+          <div class="text">hallo liebes team ich wollte mich als admin bewerben und ich bin 13 jahre alt hab ungefehr 6 stunden pro woche zeit und ja meldet euch so schnell wie gehst und ich bin helper owner 2 und ich war schonmal mod sup admin und alle rollen halt lg Labaluhh123</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">20.02.2026, 20:47</span>
+          </div>
+          <div class="text">Hallo Labaluhh123,<br><br>vielen Dank für deine Bewerbung. Allerdings bearbeite ich nur Media-Bewerbungen. <br><br>Dafür benötige ich folgende Informationen von dir:<br><br>1. Auf welchen <strong>Social-Media-Plattformen</strong> bist du aktiv?<br>2. Wie viele <strong>Follower</strong> hast du auf diesen Plattformen?<br>3. Welche Art von <strong>Media-Content</strong> erstellst du (z. B. Fotos, Videos, Grafiken)?<br>4. Kannst du <strong>Beispiele</strong> deiner Arbeit zeigen?<br>5. Wie oft postest du Inhalte?<br><br>Sobald ich diese Informationen habe, kann ich deine Bewerbung weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">20.02.2026, 20:47</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">20.02.2026, 20:47</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Bewerbung  <br>Kategorie: Media Bewerbung  <br><br><strong>Problembeschreibung</strong>  <br>Nutzer Labaluhh123 hat sich als Admin beworben, ist jedoch erst 13 Jahre alt und benötigt Informationen für eine Media-Bewerbung.  <br><br><strong>Wichtige Details</strong>  <br>- <strong>Alter:</strong> 13 Jahre  <br>- <strong>Verfügbare Zeit:</strong> ca. 6 Stunden pro Woche  <br>- <strong>Bisherige Rollen:</strong> Helper, Owner 2, Mod, Sup Admin  <br>- <strong>Anfrage:</strong> Bewerbung für eine Media-Position  <br><br><strong>Beweise</strong>  <br>- Keine spezifischen Beweise oder Beispiele für Media-Content angegeben.  <br><br><strong>Offene Fragen</strong>  <br>- Auf welchen <strong>Social-Media-Plattformen</strong> ist der Nutzer aktiv?  <br>- Wie viele <strong>Follower</strong> hat er auf diesen Plattformen?  <br>- Welche Art von <strong>Media-Content</strong> erstellt er?  <br>- Kann er <strong>Beispiele</strong> seiner Arbeit zeigen?  <br>- Wie oft postet er Inhalte?  <br><br><strong>Nächster Schritt</strong>  <br>Nutzer soll auf <strong>An Support senden</strong> klicken.  <br>Falls Buttons nicht sichtbar: Hinweis „Buttons nicht sichtbar&quot; + Screenshot der ersten Bot-Nachricht nötig.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 22:13</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 22:13</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@536220784385851392&gt; hat deine Bewerbung übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">21.02.2026, 22:14</span>
+          </div>
+          <div class="text">Hey &lt;@1403218665767305248&gt;, vielen Dank für die Bewerbung aber man muss mindestens 18 Jahre alt sein um sich fürs Team bewerben zu können 👍</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1403218665767305248/bdb36a7b71b25362cb7188b3d99ded08.webp?size=64" alt="bela06045" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bela06045</span>
+            
+            <span class="timestamp">21.02.2026, 23:38</span>
+          </div>
+          <div class="text">Ok danke trotzdem kannst du morgen auf mein Plot kommen und mir bei einer Sache helfen ich habe niemand</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/536220784385851392/a_e0dbc537e1f0b01767f45c7331542836.gif?size=64" alt="bxn4869" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">bxn4869</span>
+            
+            <span class="timestamp">22.02.2026, 01:20</span>
+          </div>
+          <div class="text">Wenn du Hilfe brauchst kannst du sie jeder Zeit hier im Ticket schildern aber einfach so zu Plots kommen ehr nicht Vorallen da ich aktuell noch nicht zuhause bin 👍</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 22.02.2026, 15:54</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

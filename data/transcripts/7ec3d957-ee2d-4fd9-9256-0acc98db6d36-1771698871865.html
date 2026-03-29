@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #27</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #27</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>Nealiy</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1159951117938073621</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>20.02.2026, 22:53</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>𝓒𝓸𝓭𝓮𝓭𝓑𝔂𝓢𝓹𝓲𝓮𝓵𝓰𝓸𝓽𝓽</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1094578980209823764</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br><strong>Problembeschreibung</strong>  <br>Das <strong>Bodenlöschungs-Tool</strong> löscht <strong>Eichenholz-Boote</strong> während der Fahrt, was zu einem möglichen Spielverlust führen kann.<br><br><strong>Wichtige Details</strong>  <br>- <strong>Problem:</strong> Eichenholz-Boote werden während der Fahrt gelöscht.  <br>- <strong>Fehlermeldung:</strong> Keine vorhanden.  <br>- <strong>Reproduzierbarkeit:</strong> Fehler kann reproduziert werden; ein Video wurde erstellt.  <br>- <strong>Minecraft-Version:</strong> 1.21.11.  <br>- <strong>Mods/Ressourcenpakete:</strong> Keine, nur serverseitige Einstellungen.  <br><br><strong>Beweise</strong>  <br>- Ein Video, das den Fehler dokumentiert.  <br><br><strong>Nächster Schritt</strong>  <br>Bitte klicke auf den Button <strong>An Support senden</strong>, um die Meldung an das Team weiterzuleiten. Falls die Buttons nicht sichtbar sind, lass es mich wissen.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">20.02.2026, 22:53</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">20.02.2026, 22:53</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #27 - Fehler melden 🐛<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1159951117938073621&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1159951117938073621/57a6497e58c706af0e0f170e7d5b5a76.webp?size=64" alt="nealiy" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nealiy</span>
+            
+            <span class="timestamp">20.02.2026, 22:55</span>
+          </div>
+          <div class="text">Hallo  es gibt scheinbar ein fehler mit demm boden löschungs tool es löscht  Eichenholz boote während der fahrt und wenn man dann aufm Ocean währe währ man warscheinlich schnell tod.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">20.02.2026, 22:55</span>
+          </div>
+          <div class="text">Vielen Dank für deine Meldung. Um das Problem genauer zu verstehen, benötige ich noch einige Informationen:<br><br>1. <strong>Was genau funktioniert nicht?</strong> (z.B. das Tool löscht Boote während der Fahrt)<br>2. <strong>Welche Fehlermeldung erscheint, falls vorhanden?</strong><br>3. <strong>Wie kann man den Fehler reproduzieren?</strong> (z.B. Schritte, die zu dem Problem führen)<br>4. <strong>Welche Minecraft-Version wird genutzt?</strong><br>5. <strong>Welche Mods oder Ressourcenpakete sind aktiv?</strong><br><br>Sobald ich diese Informationen habe, kann ich die Meldung entsprechend weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1159951117938073621/57a6497e58c706af0e0f170e7d5b5a76.webp?size=64" alt="nealiy" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nealiy</span>
+            
+            <span class="timestamp">20.02.2026, 22:58</span>
+          </div>
+          <div class="text">Was nicht genau funktioniert is dass es gelöscht wird.   Sah keine fehlermeldung.   Denn fehler hab ich reproduziert habe sogar ein video davon gemacht.  Die minecraft version ist  die neuste 1.21.11  .  Habe nur dass was der server selbst an macht an sonst nix.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">20.02.2026, 22:58</span>
+          </div>
+          <div class="text">Danke für die Informationen. Ich fasse zusammen:<br><br>- <strong>Problem:</strong> Das Bodenlöschungs-Tool löscht Eichenholz-Boote während der Fahrt.<br>- <strong>Fehlermeldung:</strong> Keine vorhanden.<br>- <strong>Reproduzierbarkeit:</strong> Der Fehler konnte reproduziert werden, ein Video wurde erstellt.<br>- <strong>Minecraft-Version:</strong> 1.21.11.<br>- <strong>Mods/Ressourcenpakete:</strong> Keine, nur serverseitige Einstellungen.<br><br>Bitte klicke auf den Button <strong>An Support senden</strong>, um die Meldung an das Team weiterzuleiten. Dieser Button befindet sich oben bei der ersten Bot-Nachricht. <br><br>Wenn du Schwierigkeiten hast, den Button zu finden, lass es mich wissen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">20.02.2026, 22:59</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">20.02.2026, 22:59</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br><strong>Problembeschreibung</strong>  <br>Das <strong>Bodenlöschungs-Tool</strong> löscht <strong>Eichenholz-Boote</strong> während der Fahrt, was zu einem möglichen Spielverlust führen kann.<br><br><strong>Wichtige Details</strong>  <br>- <strong>Problem:</strong> Eichenholz-Boote werden während der Fahrt gelöscht.  <br>- <strong>Fehlermeldung:</strong> Keine vorhanden.  <br>- <strong>Reproduzierbarkeit:</strong> Fehler kann reproduziert werden; ein Video wurde erstellt.  <br>- <strong>Minecraft-Version:</strong> 1.21.11.  <br>- <strong>Mods/Ressourcenpakete:</strong> Keine, nur serverseitige Einstellungen.  <br><br><strong>Beweise</strong>  <br>- Ein Video, das den Fehler dokumentiert.  <br><br><strong>Nächster Schritt</strong>  <br>Bitte klicke auf den Button <strong>An Support senden</strong>, um die Meldung an das Team weiterzuleiten. Falls die Buttons nicht sichtbar sind, lass es mich wissen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1159951117938073621/57a6497e58c706af0e0f170e7d5b5a76.webp?size=64" alt="nealiy" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nealiy</span>
+            
+            <span class="timestamp">20.02.2026, 23:00</span>
+          </div>
+          
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1474539544861737022/1474541218414334103/eichenholz_boot_bug.mp4?ex=699ae1c6&is=69999046&hm=6d7fdb0c401523aea5eb598d8ccc93fc33b99a0c00baeb0b9bf58afef2f88083&" target="_blank" class="attachment">eichenholz_boot_bug.mp4</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 00:19</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 00:19</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@1094578980209823764&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1159951117938073621/57a6497e58c706af0e0f170e7d5b5a76.webp?size=64" alt="nealiy" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nealiy</span>
+            
+            <span class="timestamp">21.02.2026, 11:51</span>
+          </div>
+          <div class="text">hi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1094578980209823764/53dfddfff6a265a442fec732c848dd35.webp?size=64" alt="codedbyspielgott" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">codedbyspielgott</span>
+            
+            <span class="timestamp">21.02.2026, 16:00</span>
+          </div>
+          <div class="text"><strong>Guten Tag &lt;@1159951117938073621&gt;, </strong><br><br>dies sollte <strong>nicht</strong> vorkommen. Wir werden uns darum kümmern das dieses Problem schnellstmöglich gefixt wird. <br><br><strong>Mit freundlichen Grüßen</strong><br>&lt;@1094578980209823764&gt;</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1159951117938073621/57a6497e58c706af0e0f170e7d5b5a76.webp?size=64" alt="nealiy" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nealiy</span>
+            
+            <span class="timestamp">21.02.2026, 18:05</span>
+          </div>
+          <div class="text">danke schön  hoffe dass video war  gut genung  hab ne stunde fast dran gearbeitet denn fehler zu  finden kann aber gerne wenn möchtest die andern boote auch noch testen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1094578980209823764/53dfddfff6a265a442fec732c848dd35.webp?size=64" alt="codedbyspielgott" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">codedbyspielgott</span>
+            
+            <span class="timestamp">21.02.2026, 18:32</span>
+          </div>
+          <div class="text">Danke für die Mühe, aber das übernehmen wir! Wir haben dazu bessere Möglichkeiten. Es wird bei den anderen Booten zu 99,99% genau das selbe passieren. Da das Plugin Entitäten löscht und ein Boot ist so eins wie z.B. ein Rüstungsständer. <br><br>Sollte sich dein Anliegen hiermit geklärt haben, kannst du dieses Ticket gerne schließen. <br><br><strong>Mit freundlichen Grüßen</strong><br>&lt;@1094578980209823764&gt;</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">21.02.2026, 18:32</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">Schließung angefordert ⏰</div>
+            <div class="embed-description">&lt;@1159951117938073621&gt;<br>&lt;@1094578980209823764&gt; hat die Schließung dieses Tickets angefordert.<br><br>Das Ticket wird automatisch &lt;t:1771741949:R&gt; geschlossen,<br>es sei denn, du klickst auf <strong>&quot;Ticket behalten&quot;</strong>.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/1159951117938073621/57a6497e58c706af0e0f170e7d5b5a76.webp?size=64" alt="nealiy" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">nealiy</span>
+            
+            <span class="timestamp">21.02.2026, 18:33</span>
+          </div>
+          <div class="text">ok klar hat es  wünsche dir noch einen schönen abend</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 21.02.2026, 18:34</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>

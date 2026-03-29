@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkript - Ticket #141</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #5865f2 0%, #3b44a8 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .header-section h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+    
+    .meta-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .messages {
+      background: #36393f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .message {
+      display: flex;
+      padding: 12px 20px;
+      transition: background 0.1s;
+    }
+    
+    .message:hover {
+      background: #32353b;
+    }
+    
+    .message.bot {
+      background: rgba(88, 101, 242, 0.05);
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .content .header {
+      background: none;
+      padding: 0;
+      margin: 0 0 5px 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .bot-tag {
+      background: #5865f2;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 12px;
+    }
+    
+    .text {
+      word-wrap: break-word;
+    }
+    
+    .text code {
+      background: #2f3136;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+    }
+    
+    .attachments {
+      margin-top: 10px;
+    }
+    
+    .attachment {
+      display: inline-block;
+      background: #2f3136;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #00aff4;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .attachment:hover {
+      text-decoration: underline;
+    }
+    
+    .embed {
+      background: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    
+    .embed-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .embed-description {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .embed-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .embed-field {
+      flex: 1 1 100%;
+    }
+    
+    .embed-field.inline {
+      flex: 1 1 calc(33% - 10px);
+      min-width: 150px;
+    }
+    
+    .field-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    
+    .field-value {
+      font-size: 14px;
+      color: #b9bbbe;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #72767d;
+      font-size: 13px;
+    }
+    
+    .summary-section {
+      background: #2f3136;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-section h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .summary-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>Ticket #141</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <div class="meta-label">Erstellt von</div>
+          <div>leon_OG134</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 1438942818705084590</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Erstellt am</div>
+          <div>26.03.2026, 19:39</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Geschlossen am</div>
+          <div>-</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Bearbeitet von</div>
+          <div>Angelina</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.5);">ID: 697366329073860669</div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="summary-section">
+      <h2>KI-Zusammenfassung</h2>
+      <div class="summary-content">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br>- <strong>Problem</strong>: Netherite-Pickaxe mit <strong>Mending</strong>, <strong>Unbreaking 3</strong> und <strong>Behutsamkeit</strong> wurde gelöscht.  <br>- <strong>Ereignis</strong>: Die Pickaxe wurde beim Vergrößern des Plots gedroppt und danach gelöscht.  <br>- <strong>Minecraft-Version</strong>: <strong>1.21.11</strong>  <br>- <strong>Mods/Ressourcenpakete</strong>: Zu viele, um sie aufzulisten.  <br>- <strong>Fehlermeldung</strong>: Es erschien keine Fehlermeldung.  <br><br>Bitte um zeitnahe Prüfung und Lösung des Problems.</div>
+    </div>
+    
+    
+    <div class="messages">
+      
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:39</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:39</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket #141 - Fehler melden 🐛<br>Willkommen im <strong>BeeBlocks Support</strong> &lt;@1438942818705084590&gt;!<br><br>Beschreibe dein Anliegen. Die KI stellt dir gezielte Rückfragen, damit wir dir schneller helfen können.<br>-# Umso mehr Details du gibst desto schneller können wir dir helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:40</span>
+          </div>
+          <div class="text">ich möchte ein problem melden</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:40</span>
+          </div>
+          <div class="text">Vielen Dank für deine Nachricht. Ich helfe dir gerne weiter. <br><br>Bitte teile mir folgende Informationen mit:<br><br>1. <strong>Was genau funktioniert nicht?</strong><br>2. <strong>Erscheint eine Fehlermeldung? Wenn ja, welche?</strong><br>3. <strong>Wie kann man den Fehler reproduzieren?</strong><br>4. <strong>Welche Minecraft-Version nutzt du?</strong><br>5. <strong>Hast du Mods oder Ressourcenpakete aktiv? Wenn ja, welche?</strong><br><br>Sobald ich diese Informationen habe, kann ich alles an das Team weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:41</span>
+          </div>
+          <div class="text">ich habe mit 5bxn schon geredet und er hat gesagt ich soll ticket öffnen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:41</span>
+          </div>
+          <div class="text">Danke für die Info. Um dir bei deinem Problem zu helfen, benötige ich dennoch ein paar Details:<br><br>1. <strong>Was genau funktioniert nicht?</strong><br>2. <strong>Erscheint eine Fehlermeldung? Wenn ja, welche?</strong><br>3. <strong>Wie kann man den Fehler reproduzieren?</strong><br>4. <strong>Welche Minecraft-Version nutzt du?</strong><br>5. <strong>Hast du Mods oder Ressourcenpakete aktiv? Wenn ja, welche?</strong><br><br>Diese Angaben helfen mir, die Meldung korrekt an das Team weiterzuleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:43</span>
+          </div>
+          <div class="text">ich habe mein netherite pickaxe mit mending und unbreking 3 und behutsamkeit ausfehrsehn gedropt und die wurde gelöscht</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:43</span>
+          </div>
+          <div class="text">Danke für die Informationen. Um die Meldung an das Team weiterzuleiten, benötige ich bitte noch folgende Details:<br><br>1. <strong>Erscheint eine Fehlermeldung? Wenn ja, welche?</strong><br>2. <strong>Wie genau ist der Vorfall passiert? (z.B. was hast du gemacht, als die Axt gelöscht wurde?)</strong><br>3. <strong>Welche Minecraft-Version nutzt du?</strong><br>4. <strong>Hast du Mods oder Ressourcenpakete aktiv? Wenn ja, welche?</strong><br><br>Sobald ich diese Informationen habe, kann ich alles an das Team weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:43</span>
+          </div>
+          <div class="text">fehlermeldung kam nicht</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:43</span>
+          </div>
+          <div class="text">Vielen Dank für die Rückmeldung. Damit ich die Meldung an das Team weiterleiten kann, benötige ich noch folgende Informationen:<br><br>1. <strong>Wie genau ist der Vorfall passiert? (z.B. was hast du gemacht, als die Axt gelöscht wurde?)</strong><br>2. <strong>Welche Minecraft-Version nutzt du?</strong><br>3. <strong>Hast du Mods oder Ressourcenpakete aktiv? Wenn ja, welche?</strong><br><br>Bitte teile mir diese Informationen mit, damit ich alles weitergeben kann.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:45</span>
+          </div>
+          <div class="text">der vorfall ist so passiert 5bxn hat mir geholfen mein plot zu vergrößern und habe ich ausfersen meine pickaxe gedropt und dann wurde die gelöscht</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:45</span>
+          </div>
+          <div class="text">Danke für die Erklärung. Um die Meldung vollständig an das Team weiterzuleiten, benötige ich noch die folgenden Informationen:<br><br>1. <strong>Welche Minecraft-Version nutzt du?</strong><br>2. <strong>Hast du Mods oder Ressourcenpakete aktiv? Wenn ja, welche?</strong><br><br>Sobald ich diese letzten Informationen habe, kann ich alles an das Team weitergeben.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:46</span>
+          </div>
+          <div class="text">welche version 1.21.11</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:46</span>
+          </div>
+          <div class="text">Danke für die Information zur Minecraft-Version. Eine letzte Frage:<br><br>Hast du Mods oder Ressourcenpakete aktiv? Wenn ja, welche? <br><br>Sobald ich diese Information habe, kann ich alles an das Team weiterleiten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:46</span>
+          </div>
+          <div class="text">mods ressourcenpakete aktiv ja aber zu viele um zu sagen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:46</span>
+          </div>
+          <div class="text">Danke für deine Rückmeldung. Ich fasse die bisherigen Informationen zusammen:<br><br>- <strong>Problem</strong>: Netherite-Pickaxe mit Mending, Unbreaking 3 und Behutsamkeit wurde gelöscht.<br>- <strong>Ereignis</strong>: Pickaxe wurde beim Vergrößern des Plots gedroppt und danach gelöscht.<br>- <strong>Minecraft-Version</strong>: 1.21.11<br>- <strong>Mods/Ressourcenpakete</strong>: Zu viele, um sie aufzulisten.<br><br>Bitte klicke auf den Button <strong>An Support senden</strong>, um diese Meldung direkt an das Team weiterzuleiten. <br><br>Danke für deine Geduld, und ich hoffe, das Problem wird schnell gelöst!</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:46</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">⏳ Erstelle Zusammenfassung...</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:47</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            <div class="embed-title">✅ Zusammenfassung erstellt</div>
+            <div class="embed-description">Ticket-Typ: Support  <br>Kategorie: Fehler melden  <br><br>- <strong>Problem</strong>: Netherite-Pickaxe mit <strong>Mending</strong>, <strong>Unbreaking 3</strong> und <strong>Behutsamkeit</strong> wurde gelöscht.  <br>- <strong>Ereignis</strong>: Die Pickaxe wurde beim Vergrößern des Plots gedroppt und danach gelöscht.  <br>- <strong>Minecraft-Version</strong>: <strong>1.21.11</strong>  <br>- <strong>Mods/Ressourcenpakete</strong>: Zu viele, um sie aufzulisten.  <br>- <strong>Fehlermeldung</strong>: Es erschien keine Fehlermeldung.  <br><br>Bitte um zeitnahe Prüfung und Lösung des Problems.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:47</span>
+          </div>
+          <div class="text">bitte mods helft mir</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:52</span>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+    
+      <div class="message bot">
+        <img src="https://cdn.discordapp.com/avatars/1451967763382927360/dfdb46c14beec51aca4d61259184bef4.webp?size=64" alt="BeeBlocks-Ticket" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #5865f2">BeeBlocks-Ticket</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">26.03.2026, 19:52</span>
+          </div>
+          
+          
+          
+          <div class="embed" style="border-left-color: #38383b">
+            
+            <div class="embed-description">## Ticket übernommen ✅<br>&lt;@697366329073860669&gt; hat dein Ticket übernommen und wird dir jetzt helfen.</div>
+            
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 19:53</span>
+          </div>
+          <div class="text">Hey &lt;@1438942818705084590&gt; <br><br>Leider ist es eigenverschulden und wir können dir das nicht zurückerstatten. Du kannst dir gerne eine neue picke machen. <br><br>Liebe Grüße <br>Angi</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:56</span>
+          </div>
+          <div class="text">bitte bitte</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:57</span>
+          </div>
+          <div class="text">die picke war meine gannze spiel zeit</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:57</span>
+          </div>
+          <div class="text">10h</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 19:57</span>
+          </div>
+          <div class="text">Nein, es ist eigenverschulden, wir können dir nichts zurück erstatten. Du kannst die Verzauberungen erneut kaufen.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 19:59</span>
+          </div>
+          <div class="text">ich habe die verzauberung erspielt nicht gekauft und habe sokar gestreamt bitte und habe werbung gemacht vür euren server und ihr macht so das ist schade</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 19:59</span>
+          </div>
+          <div class="text">Wir können dir nichts zurück geben wenn es eigenverschulden ist.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:00</span>
+          </div>
+          <div class="text">bitte das ist 10h std spiel 10h</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:00</span>
+          </div>
+          <div class="text">Nein. Kann ich dir sonst noch wobei helfen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:01</span>
+          </div>
+          <div class="text">ich habe mit mod 5bxn gesprochen und erhat gesagt ich soll ticket machen und ihr macht so</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:01</span>
+          </div>
+          <div class="text">könnt ihr nicht ne ausnahmme machen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:02</span>
+          </div>
+          <div class="text">bitte</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:04</span>
+          </div>
+          <div class="text">bitte</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:04</span>
+          </div>
+          <div class="text">Nein bleibt nein. <br><br>Ben sagt nie direkt wir geben was wieder, ich kümmere mich darum. Eigenverschulden ist eigenverschulden und da können wir nichts machen. Wäre es ein spielfehler, würden wir es zurück erstatten.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:04</span>
+          </div>
+          <div class="text">Kann ich dir sonst noch helfen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:07</span>
+          </div>
+          <div class="text">so ich spiel seid gestern ohne zu schlafen und bisher ist der server so geil und das was du machst gerade und nicht mal ne kleine ausnahmme mach und mit ben reden mach die gannze laune kaput</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:07</span>
+          </div>
+          <div class="text">Wir können bei eigenverschulden nichts machen, da gibt es keine Ausnahmen. Da ist jeder selbst schuld dran.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:09</span>
+          </div>
+          <div class="text">ich habe mehr als 15 min mit ben geredet und erhat gesagt ich soll tickt machen und das war nicht  nal eigenverschulden</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:11</span>
+          </div>
+          <div class="text">Er sagt du sollst ein Ticket machen, damit ich mich drum kümmern kann, da Ben andere Sachen zutun hat.<br><br>Du hast die picke ausversehen gedroppt und dabei wurde sie gecleart, das ist eigenverschulden.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:13</span>
+          </div>
+          <div class="text">das war nicht mal in stream er ist nach stream zu mir gekommen und ich wollte chat öffnen und dann ist die aus mein gedropt</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:13</span>
+          </div>
+          <div class="text">Ja du hast sie ausversehen gedroppt</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:14</span>
+          </div>
+          <div class="text">Hier hast du es selbst gesagt.</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1486811888233746523/1486820690643652821/IMG_4043.png?ex=69c78dec&is=69c63c6c&hm=8468d565f696670e3540375ef0a4622646c4a2e375fdfef3f11595c34410da57&" target="_blank" class="attachment">IMG_4043.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:16</span>
+          </div>
+          <div class="text">ja haber ich habe nicht selbst gedroppt weil mein drop weil ich drope mit der taste O und ich offne denn chat mit u und ich drücke u und dann felld die raus die picke</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:18</span>
+          </div>
+          <div class="text">ich schwöre auf mein leben das war so</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:18</span>
+          </div>
+          <div class="text">Ist eigenverschulden und es gibt nichts zurück. Kann ich sonst noch was für dich tun?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:19</span>
+          </div>
+          <div class="text">das was ich geschrieben habe ist kein eigenverschulden</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:20</span>
+          </div>
+          <div class="text">Es wird <strong>nichts</strong> zurück erstattet.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:20</span>
+          </div>
+          <div class="text">warum</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:21</span>
+          </div>
+          <div class="text">du sagst wen es eigenverschulden ist wird es nicht zu rück er stattet</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:22</span>
+          </div>
+          <div class="text">Du hast die picke ausversehen gedroppt, das waren deine Worte am Anfang des Tickets. Es wird nichts zurück erstattet.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:22</span>
+          </div>
+          <div class="text">aber was ich ihr geschrieben habe ist keine eigenverschuldung</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:23</span>
+          </div>
+          <div class="text">Wenn du einen Beweis hast, dass es so war, in Form von einem Clip - schaue ich mir das an. Hast du keinen gibt es nichts zurück.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:23</span>
+          </div>
+          <div class="text">und ich habe auf mein leben geschworen</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:23</span>
+          </div>
+          <div class="text">Darauf gehe ich nicht ein</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:23</span>
+          </div>
+          <div class="text">warum</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:25</span>
+          </div>
+          <div class="text">Weil ich nicht auf „ich schwöre“ eingehe.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:25</span>
+          </div>
+          <div class="text">da habe ich die verloren</div>
+          
+        <div class="attachments">
+          <a href="https://cdn.discordapp.com/attachments/1486811888233746523/1486823509757001861/image.png?ex=69c7908c&is=69c63f0c&hm=67b54feb0ae45b04dd107c18d2132d1d967f795727bbb673295f7e179a2fcbc4&" target="_blank" class="attachment">image.png</a>
+        </div>
+      
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:27</span>
+          </div>
+          <div class="text">Es wird nichts zurück erstattet. Erspiel oder erkauf dir eine neue picke undpass machste mal besser drauf auf.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:30</span>
+          </div>
+          <div class="text">mannnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:30</span>
+          </div>
+          <div class="text">bitteeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:30</span>
+          </div>
+          <div class="text">mach eine ausnahmmeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:30</span>
+          </div>
+          <div class="text">bitte</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:30</span>
+          </div>
+          <div class="text">bitte</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:30</span>
+          </div>
+          <div class="text">bitte</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:30</span>
+          </div>
+          <div class="text">bitte</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:31</span>
+          </div>
+          <div class="text">Nein. Bitte spamme nicht in Tickets.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:38</span>
+          </div>
+          <div class="text">können wir bitte anruf dann kann ich dir erklaren</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:40</span>
+          </div>
+          <div class="text">Nein, du brauchst mir nichts erklären, es wird nichts zurückerstattet.</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 20:42</span>
+          </div>
+          <div class="text">ich sage das morgen ben in live msl gucken was ersag weil erwollte wenigensmit mir das klaren</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">26.03.2026, 20:43</span>
+          </div>
+          <div class="text">Kannst du gerne machen, kann ich dir sonst noch helfen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">26.03.2026, 21:37</span>
+          </div>
+          <div class="text">sorry das ich vorhin so genervt habe tut mir leid</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/avatars/697366329073860669/d83bc1b3a00acaa81b0f08a73a83333c.webp?size=64" alt="xng3lxnx" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">xng3lxnx</span>
+            
+            <span class="timestamp">27.03.2026, 13:24</span>
+          </div>
+          <div class="text">Hallo &lt;@1438942818705084590&gt; <br><br>Kann ich dir sonst noch weiterhelfen?</div>
+          
+          
+        </div>
+      </div>
+    
+      <div class="message ">
+        <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="leon_og134" class="avatar">
+        <div class="content">
+          <div class="header">
+            <span class="username" style="color: #ffffff">leon_og134</span>
+            
+            <span class="timestamp">27.03.2026, 15:09</span>
+          </div>
+          <div class="text">ne alles gut</div>
+          
+          
+        </div>
+      </div>
+    
+    </div>
+    
+    <div class="footer">
+      <p>Transkript generiert am 27.03.2026, 15:16</p>
+      <p>Powered by Discord Ticket Bot</p>
+    </div>
+  </div>
+</body>
+</html>
